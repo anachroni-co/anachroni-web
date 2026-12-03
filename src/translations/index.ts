@@ -3,7 +3,7 @@ export const translations = {
     navigation: {
       models: 'Models',
       architecture: 'Architecture',
-      experimentalLayers: 'Experimental Layers',
+      experimentalLayers: 'Layers',
       alignment: 'Alignment',
       team: 'Team',
       contact: 'Contact',
@@ -78,41 +78,8 @@ export const translations = {
       subtitle: 'CapibaraGPT v3 is a modular Python stack covering the full model lifecycle: data pipelines, training, inference and evaluation, running on CPU, GPU or TPU from a single codebase.'
     },
     alignment: {
-      title: 'Ethical Alignment & Bias Reduction',
-      subtitle: 'CapibaraGPT is built with a deep commitment to human-centered AI. From its foundation, the model integrates architectural safeguards and training protocols to ensure ethical behavior, fairness, and respect for universal human values.',
-      methods: [
-        {
-          title: 'Ethics & Bias Filter Layer',
-          description: 'A dedicated internal layer filters both inputs and outputs using a multilingual set of ethical rules grounded in:',
-          items: [
-            'The Universal Declaration of Human Rights',
-            'UN Guidelines on AI and Labor',
-            'The Humanistic AI Charter'
-          ]
-        },
-        {
-          title: 'Synthetic Language Compression',
-          description: 'By converting inputs into a structured, symbolic format, CapibaraGPT minimizes cultural, racial, and gender-based linguistic ambiguity—reducing bias at the representational level.'
-        },
-        {
-          title: 'Dual-Phase Validation',
-          description: 'Inputs are checked before processing, and outputs are re-evaluated after generation to ensure they remain within ethical bounds and do not propagate harmful content.'
-        },
-        {
-          title: 'Entropy & Ambiguity Detection',
-          description: 'A specialized entropy module detects high-ambiguity regions in responses. In those cases, the model shifts into a reflective or questioning mode rather than making assumptions.'
-        },
-        {
-          title: 'Transparent Ethical Design',
-          description: 'Unlike black-box AI systems, CapibaraGPT makes its ethical filters explicit, modular, and auditable—allowing users and institutions to validate the model\'s behavior.'
-        }
-      ],
-      values: [
-        'Non-discriminatory',
-        'Non-manipulative',
-        'Respectful of cultural and individual differences',
-        'Supportive of democratic and inclusive discourse'
-      ]
+      title: 'Alignment & Safety',
+      subtitle: 'We build AI that is honest about what it knows. CapibaraGPT v3 verifies its inputs and outputs, flags uncertainty instead of guessing, checks facts and is trained to balance helpfulness, harmlessness and honesty.'
     },
     team: {
       title: 'Our Team & Backing',
@@ -227,190 +194,19 @@ export const translations = {
       investmentInfo: 'Investment Info'
     },
     experimentalLayers: {
-      title: 'Experimental Layers & Submodels in CapibaraGPT',
-      subtitle: 'CapibaraGPT integrates a modular system of experimental layers and submodels designed to maximize intelligence, coherence, and performance even on resource-limited devices.',
-      layers: {
-        title: '🧠 Experimental Layers',
-        items: [
-          {
-            name: 'Platonic Layer',
-            description: 'Captures abstract reasoning and idealized forms for higher-order conceptualization.'
-          },
-          {
-            name: 'Ockham Layer',
-            description: 'Selects the simplest, most probable hypotheses to reduce cognitive load and improve efficiency.'
-          },
-          {
-            name: 'Ethics & Bias Filter',
-            description: 'Filters prompts and responses based on universal ethical principles and humanist alignment.'
-          },
-          {
-            name: 'Synthetic Consciousness Layer',
-            description: 'Adds structured perception, simulated introspection, and coherence management across tasks.'
-          },
-          {
-            name: 'MoaI Layer',
-            description: 'Enables deep integration of multimodal inputs (text, image, audio) using interaction matrices.'
-          },
-          {
-            name: 'PxByEmbed Layer',
-            description: 'Fuses pixel and byte-level inputs into unified embeddings for robust multimodal reasoning.'
-          },
-          {
-            name: 'State-Space Fusion Layer',
-            description: 'Leverages state-space dynamics (e.g. Mamba) for low-memory, long-context processing.'
-          },
-          {
-            name: 'Uncertainty Layer',
-            description: 'Estimates confidence using Bayesian Dropout, Monte Carlo inference and ensemble techniques.'
-          },
-          {
-            name: 'Goal Decomposer (PlaneadorTareas)',
-            description: 'Translates complex objectives into actionable subgoals, dynamically adapting to the environment.'
-          },
-          {
-            name: 'RAG Selector Core',
-            description: 'Retrieves relevant information on-the-fly to boost factual grounding via vector memory.'
-          },
-          {
-            name: 'OckhamEthicsSynth Layer',
-            description: 'Merges simplicity, self-checks, and ethical filters into a unified reasoning layer.'
-          }
-        ]
-      },
-      submodels: {
-        title: '🧬 Specialized Submodels',
-        items: [
-          {
-            name: 'AlephTILDESubmodel',
-            description: 'Combines logic rule learning (Aleph) and decision trees (TILDE) with attention-based selection.'
-          },
-          {
-            name: 'DeepProbLog Submodel',
-            description: 'Merges neural and symbolic reasoning through probabilistic logic programming.'
-          },
-          {
-            name: 'Dna_Capibara',
-            description: 'Optimized for genomics, integrating Kalman Filters, EM algorithms, and hierarchical Bayes.'
-          },
-          {
-            name: 'CapibaraByte',
-            description: 'Token-free submodel operating directly on byte sequences for universal compression and speed.'
-          },
-          {
-            name: 'CapibaraQuantum (Training Only)',
-            description: 'Uses passive quantum optimization for pruning, sparsity, and expert routing during training.'
-          },
-          {
-            name: 'MetaBAMDP Layer',
-            description: 'Supports adaptive decision-making under uncertainty using Bayesian Adaptive MDPs.'
-          },
-          {
-            name: 'Mixture-of-Rookies',
-            description: 'A lightweight Mixture-of-Experts (MoE) system optimized for sparse activation and quantization.'
-          }
-        ]
-      },
-      footer: 'All components are contextually activated by the ScoringContextualActivationModule, enabling real-time optimization of task performance and resource usage.'
+      title: 'Layers & Submodels',
+      subtitle: 'CapibaraGPT v3 is modular: layers and specialized submodels can be combined to build architectures for each task. This is what the repository contains today, from the core hybrid stack to early research modules.'
     },
     sustainability: {
       title: 'Sustainability & Efficiency',
-      subtitle: 'Committed to energy efficiency and environmental sustainability in AI development',
-      metrics: {
-        water: {
-          title: 'Water',
-          standard: '~300 litros',
-          optimized: '~50 litros',
-          savings: '83% ↓',
-          description: 'Per 1M inferences (AWS GPU vs Axion + Google cooling)'
-        },
-        electricity: {
-          title: 'Electricity',
-          standard: '~0.005 W/token',
-          optimized: '~0.001 W/token',
-          savings: '80% ↓',
-          description: 'Consumo por token inferido (GPU vs Axion)'
-        },
-        inference: {
-          title: 'Inference Cost',
-          standard: '$0.10',
-          optimized: '$0.03',
-          savings: '70% ↓',
-          description: 'Per 1M tokens (GPU A100 vs Axion + quantización 8-bit)'
-        },
-        training: {
-          title: 'Training Cost',
-          standard: '$0.0025',
-          optimized: '$0.0012',
-          savings: '52% ↓',
-          description: 'Per 1M parameters (GPU A100 vs TPU v6)'
-        }
-      },
-      optimizations: {
-        training: {
-          title: 'Training on TPU v6',
-          items: [
-            'Performance/Price: 50% more efficient than GPUs in transformers',
-            'BF16/TF32 native: Reduces training time and energy',
-            'Demonstrated savings: $2,500 vs $5,200 for 1B parameters',
-            '100% renewable energy in Google Cloud'
-          ]
-        },
-        inference: {
-          title: 'Inference on Axion',
-          items: [
-            '60% less energy than x86 for inference',
-            '8-bit quantization: Reduces computational cost by 70%',
-            'Better horizontal scalability for massive inference',
-            'Ideal for public APIs and high volume'
-          ]
-        },
-        impact: {
-          title: 'Environmental Impact',
-          items: [
-            'CO₂: 12kg vs 45kg per 1M inferences',
-            'Water: 5L vs 20L per hour of operation',
-            'Efficient cooling in data centers',
-            'Strategic location in cold regions'
-          ]
-        }
-      },
-      scenarios: {
-        ideal: {
-          title: 'Ideal Cases',
-          items: [
-            'Medium-sized models (1B-50B parameters)',
-            'High-volume/low-latency inference',
-            'Public APIs with stable traffic',
-            'Companies with ESG commitment'
-          ]
-        },
-        limitations: {
-          title: 'Limitations',
-          items: [
-            'Real-time inference for LLMs >200B',
-            'Continuous fine-tuning intensification',
-            'Applications requiring ultra low latency',
-            'Models needing constant updates'
-          ]
-        },
-        savings: {
-          title: 'Total Savings',
-          items: [
-            'Training: $42,000 vs $90,000 (50B model)',
-            'Inference: $300 vs $1,200 (1M req/month)',
-            'Annual total: ~$45,600 vs ~$104,400',
-            'Total savings: 56% with TPU v6 + Axion'
-          ]
-        }
-      }
+      subtitle: 'Efficient AI is sustainable AI. We design models that need less hardware, less energy and fewer tokens to do the job.'
     }
   },
   es: {
     navigation: {
       models: 'Modelos',
       architecture: 'Arquitectura',
-      experimentalLayers: 'Capas Experimentales',
+      experimentalLayers: 'Capas',
       alignment: 'Alineamiento',
       team: 'Equipo',
       contact: 'Contacto',
@@ -485,41 +281,8 @@ export const translations = {
       subtitle: 'CapibaraGPT v3 es una plataforma modular en Python que cubre todo el ciclo de vida del modelo: datos, entrenamiento, inferencia y evaluación, en CPU, GPU o TPU con un mismo código.'
     },
     alignment: {
-      title: 'Alineación Ética y Reducción de Sesgos',
-      subtitle: 'CapibaraGPT está construido con un profundo compromiso con la IA centrada en el ser humano. Desde su fundación, el modelo integra salvaguardas arquitectónicas y protocolos de entrenamiento para garantizar un comportamiento ético, equidad y respeto por los valores humanos universales.',
-      methods: [
-        {
-          title: 'Capa de Filtro Ético y de Sesgos',
-          description: 'Una capa interna dedicada filtra tanto las entradas como las salidas utilizando un conjunto multilingüe de reglas éticas basadas en:',
-          items: [
-            'La Declaración Universal de los Derechos Humanos',
-            'Directrices de la ONU sobre IA y Trabajo',
-            'La Carta Humanística de IA'
-          ]
-        },
-        {
-          title: 'Compresión de Lenguaje Sintético',
-          description: 'Al convertir las entradas en un formato simbólico estructurado, CapibaraGPT minimiza la ambigüedad lingüística basada en cultura, raza y género, reduciendo el sesgo a nivel representacional.'
-        },
-        {
-          title: 'Validación de Fase Dual',
-          description: 'Las entradas se verifican antes del procesamiento y las salidas se reevalúan después de la generación para asegurar que permanezcan dentro de límites éticos y no propaguen contenido dañino.'
-        },
-        {
-          title: 'Detección de Entropía y Ambigüedad',
-          description: 'Un módulo de entropía especializado detecta regiones de alta ambigüedad en las respuestas. En esos casos, el modelo cambia a un modo reflexivo o interrogativo en lugar de hacer suposiciones.'
-        },
-        {
-          title: 'Diseño Ético Transparente',
-          description: 'A diferencia de los sistemas de IA de caja negra, CapibaraGPT hace explícitos, modulares y auditables sus filtros éticos, permitiendo a usuarios e instituciones validar el comportamiento del modelo.'
-        }
-      ],
-      values: [
-        'No discriminatorio',
-        'No manipulador',
-        'Respetuoso con las diferencias culturales e individuales',
-        'Apoyo al discurso democrático e inclusivo'
-      ]
+      title: 'Alineamiento y seguridad',
+      subtitle: 'Construimos una IA honesta sobre lo que sabe. CapibaraGPT v3 verifica sus entradas y salidas, señala la incertidumbre en lugar de inventar, comprueba los hechos y se entrena para equilibrar utilidad, inocuidad y honestidad.'
     },
     team: {
       title: 'Nuestro Equipo y Apoyos',
@@ -634,183 +397,12 @@ export const translations = {
       investmentInfo: 'Información de Inversión'
     },
     experimentalLayers: {
-      title: 'Capas Experimentales y Submodelos en CapibaraGPT',
-      subtitle: 'CapibaraGPT integra un sistema modular de capas experimentales y submodelos diseñados para maximizar la inteligencia, coherencia y rendimiento incluso en dispositivos con recursos limitados.',
-      layers: {
-        title: '🧠 Capas Experimentales',
-        items: [
-          {
-            name: 'Capa Platónica',
-            description: 'Captura razonamiento abstracto y formas idealizadas para conceptualización de orden superior.'
-          },
-          {
-            name: 'Capa de Ockham',
-            description: 'Selecciona las hipótesis más simples y probables para reducir la carga cognitiva y mejorar la eficiencia.'
-          },
-          {
-            name: 'Filtro Ético y de Sesgos',
-            description: 'Filtra prompts y respuestas basándose en principios éticos universales y alineación humanista.'
-          },
-          {
-            name: 'Capa de Conciencia Sintética',
-            description: 'Añade percepción estructurada, introspección simulada y gestión de coherencia entre tareas.'
-          },
-          {
-            name: 'Capa MoaI',
-            description: 'Permite la integración profunda de entradas multimodales (texto, imagen, audio) usando matrices de interacción.'
-          },
-          {
-            name: 'Capa PxByEmbed',
-            description: 'Fusiona entradas a nivel de píxel y byte en embeddings unificados para razonamiento multimodal robusto.'
-          },
-          {
-            name: 'Capa de Fusión Espacio-Estado',
-            description: 'Aprovecha la dinámica espacio-estado (ej. Mamba) para procesamiento de contexto largo con baja memoria.'
-          },
-          {
-            name: 'Capa de Incertidumbre',
-            description: 'Estima la confianza usando Bayesian Dropout, inferencia Monte Carlo y técnicas de ensemble.'
-          },
-          {
-            name: 'Descomponedor de Objetivos (PlaneadorTareas)',
-            description: 'Traduce objetivos complejos en subobjetivos accionables, adaptándose dinámicamente al entorno.'
-          },
-          {
-            name: 'Núcleo Selector RAG',
-            description: 'Recupera información relevante sobre la marcha para mejorar el fundamento factual mediante memoria vectorial.'
-          },
-          {
-            name: 'Capa OckhamEthicsSynth',
-            description: 'Fusiona simplicidad, auto-verificaciones y filtros éticos en una capa de razonamiento unificada.'
-          }
-        ]
-      },
-      submodels: {
-        title: '🧬 Submodelos Especializados',
-        items: [
-          {
-            name: 'Submodelo AlephTILDE',
-            description: 'Combina aprendizaje de reglas lógicas (Aleph) y árboles de decisión (TILDE) con selección basada en atención.'
-          },
-          {
-            name: 'Submodelo DeepProbLog',
-            description: 'Fusiona razonamiento neural y simbólico a través de programación lógica probabilística.'
-          },
-          {
-            name: 'Dna_Capibara',
-            description: 'Optimizado para genómica, integrando Filtros de Kalman, algoritmos EM y Bayes jerárquico.'
-          },
-          {
-            name: 'CapibaraByte',
-            description: 'Submodelo sin tokens que opera directamente en secuencias de bytes para compresión universal y velocidad.'
-          },
-          {
-            name: 'CapibaraQuantum (Solo Entrenamiento)',
-            description: 'Utiliza optimización cuántica pasiva para poda, dispersión y enrutamiento de expertos durante el entrenamiento.'
-          },
-          {
-            name: 'Capa MetaBAMDP',
-            description: 'Soporta toma de decisiones adaptativa bajo incertidumbre usando MDPs Bayesianos Adaptativos.'
-          },
-          {
-            name: 'Mixture-of-Rookies',
-            description: 'Un sistema ligero Mixture-of-Experts (MoE) optimizado para activación dispersa y cuantización.'
-          }
-        ]
-      },
-      footer: 'Todos los componentes son activados contextualmente por el Módulo de Activación Contextual de Puntuación, permitiendo la optimización en tiempo real del rendimiento de tareas y uso de recursos.'
+      title: 'Capas y submodelos',
+      subtitle: 'CapibaraGPT v3 es modular: capas y submodelos especializados se combinan para construir la arquitectura adecuada para cada tarea. Esto es lo que contiene hoy el repositorio, desde la pila híbrida principal hasta los módulos de investigación.'
     },
     sustainability: {
-      title: 'Sostenibilidad y Eficiencia',
-      subtitle: 'Comprometidos con la eficiencia energética y la sostenibilidad ambiental en el desarrollo de IA',
-      metrics: {
-        water: {
-          title: 'Agua',
-          standard: '~300 litros',
-          optimized: '~50 litros',
-          savings: '83% ↓',
-          description: 'Por 1M inferencias (AWS GPU vs Axion + Google cooling)'
-        },
-        electricity: {
-          title: 'Electricidad',
-          standard: '~0.005 W/token',
-          optimized: '~0.001 W/token',
-          savings: '80% ↓',
-          description: 'Consumo por token inferido (GPU vs Axion)'
-        },
-        inference: {
-          title: 'Coste Inferencia',
-          standard: '$0.10',
-          optimized: '$0.03',
-          savings: '70% ↓',
-          description: 'Por 1M tokens (GPU A100 vs Axion + quantización 8-bit)'
-        },
-        training: {
-          title: 'Coste Entrenamiento',
-          standard: '$0.0025',
-          optimized: '$0.0012',
-          savings: '52% ↓',
-          description: 'Por 1M parámetros (GPU A100 vs TPU v6)'
-        }
-      },
-      optimizations: {
-        training: {
-          title: 'Entrenamiento en TPU v6',
-          items: [
-            'Rendimiento/Precio: 50% más eficiente que GPUs en transformers',
-            'BF16/TF32 nativo: Reduce tiempo y energía de entrenamiento',
-            'Ahorro demostrado: $2,500 vs $5,200 para 1B parámetros',
-            'Energía 100% renovable en Google Cloud'
-          ]
-        },
-        inference: {
-          title: 'Inferencia en Axion',
-          items: [
-            '60% menos energía que x86 para inferencia',
-            'Quantización 8-bit: Reduce coste computacional un 70%',
-            'Mejor escalabilidad horizontal para inferencia masiva',
-            'Ideal para APIs públicas y alto volumen'
-          ]
-        },
-        impact: {
-          title: 'Impacto Ambiental',
-          items: [
-            'CO₂: 12kg vs 45kg por 1M inferencias',
-            'Agua: 5L vs 20L por hora de operación',
-            'Enfriamiento eficiente en data centers',
-            'Ubicación estratégica en regiones frías'
-          ]
-        }
-      },
-      scenarios: {
-        ideal: {
-          title: 'Casos Ideales',
-          items: [
-            'Modelos medianos (1B-50B parámetros)',
-            'Inferencia de alto volumen/baja latencia',
-            'APIs públicas con tráfico estable',
-            'Empresas con compromiso ESG'
-          ]
-        },
-        limitations: {
-          title: 'Limitaciones',
-          items: [
-            'Inferencia en tiempo real para LLMs >200B',
-            'Fine-tuning continuo intensivo',
-            'Aplicaciones que requieren ultra baja latencia',
-            'Modelos que necesitan actualización constante'
-          ]
-        },
-        savings: {
-          title: 'Ahorro Total',
-          items: [
-            'Entrenamiento: $42,000 vs $90,000 (modelo 50B)',
-            'Inferencia: $300 vs $1,200 (1M req/mes)',
-            'Total anual: ~$45,600 vs ~$104,400',
-            'Ahorro total: 56% con TPU v6 + Axion'
-          ]
-        }
-      }
+      title: 'Sostenibilidad y eficiencia',
+      subtitle: 'Una IA eficiente es una IA sostenible. Diseñamos modelos que necesitan menos hardware, menos energía y menos tokens para hacer su trabajo.'
     }
   }
 }; 

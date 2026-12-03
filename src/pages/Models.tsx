@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
+import { card, fadeUp, statusNote } from '../components/ui';
 
 const REPO_URL = 'https://github.com/anachroni-co/capibaraGPT_v3';
 
@@ -102,13 +103,6 @@ const ggufModels = [
   ['TinyLlama-1.1B-Chat (Q4_K_M)', '~670 MB']
 ];
 
-const card = 'p-6 border rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 backdrop-blur-sm border-purple-500/20';
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6, delay }
-});
 
 const Table = ({ headers, rows }: { headers: string[]; rows: string[][] }) => (
   <div className="overflow-x-auto">
@@ -218,7 +212,7 @@ const Models = () => {
             </div>
           </motion.section>
 
-          <motion.section {...fadeUp()} className="mt-24 p-6 rounded-2xl border border-amber-500/30 bg-amber-900/10">
+          <motion.section {...fadeUp()} className={statusNote}>
             <h2 className="mb-3 text-xl font-light text-amber-200">{c.noteTitle}</h2>
             <p className="text-gray-300">{c.note}</p>
           </motion.section>

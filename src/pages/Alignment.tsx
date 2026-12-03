@@ -1,125 +1,102 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
+import { card, fadeUp, statusNote } from '../components/ui';
+
+const content = {
+  en: {
+    methodsTitle: 'How alignment is built in',
+    methods: [
+      ['🛡️', 'Input and output verification', 'core/verification/', 'A lightweight, Constitutional AI-inspired system scores inputs and outputs for bias and harm, assigns a safety level and can apply corrections. A middleware wraps any pipeline with these checks automatically.'],
+      ['⚖️', 'Multi-objective RLAIF', 'training/alignment/', 'Reinforcement learning from AI feedback balancing helpfulness, harmlessness and honesty, plus domain-specific objectives (arXiv:2406.07295).'],
+      ['❓', 'Honest uncertainty', '<uncertain>', 'When the model is not confident it marks it explicitly instead of guessing. The marker is kept in the answer and the query can be routed to a stronger model.'],
+      ['🔎', 'Fact checking', '<fact_check>', 'Claims are extracted and verified, and possible contradictions are surfaced to the user. Verified corrections become training pairs.'],
+      ['✅', 'Self-verification', '<verify> · <plan>', 'The model plans the task and checks its own output before continuing.'],
+      ['📜', 'Open-source license compliance', 'training/safety/', 'A compliance configuration records the license terms and permitted uses of the open-source models used as experts in consensus training.']
+    ],
+    principlesTitle: 'Our principles',
+    principles: [
+      'Non-discriminatory',
+      'Non-manipulative',
+      'Respectful of cultural and individual differences',
+      'Transparent: open source code and a public backlog'
+    ],
+    noteTitle: 'Current status',
+    note: 'The verification system is heuristic and intentionally lightweight; it is a safety net, not a guarantee. Alignment work evolves with the rest of the research codebase.'
+  },
+  es: {
+    methodsTitle: 'Cómo se integra el alineamiento',
+    methods: [
+      ['🛡️', 'Verificación de entradas y salidas', 'core/verification/', 'Un sistema ligero inspirado en Constitutional AI puntúa entradas y salidas según sesgo y daño, asigna un nivel de seguridad y puede aplicar correcciones. Un middleware añade estas comprobaciones a cualquier pipeline automáticamente.'],
+      ['⚖️', 'RLAIF multiobjetivo', 'training/alignment/', 'Aprendizaje por refuerzo a partir de feedback de IA que equilibra utilidad, inocuidad y honestidad, además de objetivos propios de cada dominio (arXiv:2406.07295).'],
+      ['❓', 'Incertidumbre honesta', '<uncertain>', 'Cuando el modelo no está seguro lo indica en lugar de inventar. La marca se mantiene en la respuesta y la consulta puede derivarse a un modelo más potente.'],
+      ['🔎', 'Verificación de hechos', '<fact_check>', 'Se extraen y verifican las afirmaciones, y las posibles contradicciones se muestran al usuario. Las correcciones verificadas se convierten en datos de entrenamiento.'],
+      ['✅', 'Autoverificación', '<verify> · <plan>', 'El modelo planifica la tarea y revisa su propia respuesta antes de continuar.'],
+      ['📜', 'Cumplimiento de licencias open source', 'training/safety/', 'Una configuración de cumplimiento recoge las licencias y los usos permitidos de los modelos open source que actúan como expertos en el entrenamiento por consenso.']
+    ],
+    principlesTitle: 'Nuestros principios',
+    principles: [
+      'No discriminatoria',
+      'No manipuladora',
+      'Respetuosa con las diferencias culturales e individuales',
+      'Transparente: código abierto y backlog público'
+    ],
+    noteTitle: 'Estado actual',
+    note: 'El sistema de verificación es heurístico y deliberadamente ligero: es una red de seguridad, no una garantía. El trabajo de alineamiento evoluciona junto con el resto del código de investigación.'
+  }
+};
 
 const Alignment = () => {
   const { language } = useLanguage();
   const t = translations[language];
-
-  const biasReductionMethods = [
-    {
-      title: "Ethics & Bias Filter Layer",
-      description: "A dedicated internal layer filters both inputs and outputs using a multilingual set of ethical rules grounded in:",
-      items: [
-        "The Universal Declaration of Human Rights",
-        "UN Guidelines on AI and Labor",
-        "The Humanistic AI Charter"
-      ]
-    },
-    {
-      title: "Synthetic Language Compression",
-      description: "By converting inputs into a structured, symbolic format, CapibaraGPT minimizes cultural, racial, and gender-based linguistic ambiguity—reducing bias at the representational level."
-    },
-    {
-      title: "Dual-Phase Validation",
-      description: "Inputs are checked before processing, and outputs are re-evaluated after generation to ensure they remain within ethical bounds and do not propagate harmful content."
-    },
-    {
-      title: "Entropy & Ambiguity Detection",
-      description: "A specialized entropy module detects high-ambiguity regions in responses. In those cases, the model shifts into a reflective or questioning mode rather than making assumptions."
-    },
-    {
-      title: "Transparent Ethical Design",
-      description: "Unlike black-box AI systems, CapibaraGPT makes its ethical filters explicit, modular, and auditable—allowing users and institutions to validate the model's behavior."
-    }
-  ];
-
-  const humanValues = [
-    "Non-discriminatory",
-    "Non-manipulative",
-    "Respectful of cultural and individual differences",
-    "Supportive of democratic and inclusive discourse"
-  ];
+  const c = content[language];
 
   return (
     <>
-      <SEO 
+      <SEO
         title={t.alignment.title}
         description={t.alignment.subtitle}
-        keywords={[
-          "AI Ethics", "Bias Reduction", "Ethical AI",
-          "Human Values", "AI Alignment", "Ethical Design",
-          "CapibaraGPT", "AI Safety", "Responsible AI"
-        ]}
+        keywords={['AI Alignment', 'AI Safety', 'RLAIF', 'Constitutional AI', 'Fact checking', 'Responsible AI', 'CapibaraGPT']}
         lang={language}
       />
-      <div className="min-h-screen px-6 pt-24 pb-32">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="mb-6 text-4xl font-light md:text-5xl">
-              {t.alignment.title}
-            </h1>
-            <p className="max-w-3xl mb-12 text-xl text-gray-300">
-              {t.alignment.subtitle}
-            </p>
+      <div className="px-6 pt-24 pb-32 min-h-screen">
+        <div className="mx-auto max-w-6xl">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            <h1 className="mb-6 text-4xl font-light md:text-5xl">{t.alignment.title}</h1>
+            <p className="mb-16 max-w-3xl text-xl text-gray-300">{t.alignment.subtitle}</p>
           </motion.div>
 
-          {/* Bias Reduction Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-8"
-          >
-            {t.alignment.methods.map((method, index) => (
-              <motion.div
-                key={method.title}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 + 0.4 }}
-                className="p-6 border bg-gradient-to-br from-purple-900/30 to-purple-800/10 rounded-xl backdrop-blur-sm border-purple-500/20"
-              >
-                <h3 className="mb-3 text-xl font-light">{method.title}</h3>
-                <p className="mb-4 text-gray-300">{method.description}</p>
-                {method.items && (
-                  <ul className="space-y-2 text-gray-300 list-disc list-inside">
-                    {method.items.map((item, i) => (
-                      <li key={i}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Human Values Section */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-16"
-          >
-            <h2 className="mb-6 text-2xl font-light">Human Values</h2>
+          <motion.section {...fadeUp()}>
+            <h2 className="mb-8 text-3xl font-light">{c.methodsTitle}</h2>
             <div className="grid gap-6 md:grid-cols-2">
-              {t.alignment.values.map((value, index) => (
-                <motion.div
-                  key={value}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 + 1 }}
-                  className="p-6 border bg-gradient-to-br from-purple-900/30 to-purple-800/10 rounded-xl backdrop-blur-sm border-purple-500/20"
-                >
-                  <p className="text-gray-300">{value}</p>
+              {c.methods.map(([icon, title, where, desc], i) => (
+                <motion.div key={title} {...fadeUp(i * 0.04)} className={card}>
+                  <div className="mb-3 text-3xl">{icon}</div>
+                  <h3 className="mb-1 text-xl font-light">{title}</h3>
+                  <code className="block mb-3 text-sm text-purple-300">{where}</code>
+                  <p className="text-gray-300">{desc}</p>
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-8 text-3xl font-light">{c.principlesTitle}</h2>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {c.principles.map(p => (
+                <li key={p} className={`${card} flex items-center gap-3`}>
+                  <span className="text-purple-400">✦</span>
+                  <span className="text-gray-200">{p}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className={statusNote}>
+            <h2 className="mb-3 text-xl font-light text-amber-200">{c.noteTitle}</h2>
+            <p className="text-gray-300">{c.note}</p>
+          </motion.section>
         </div>
       </div>
     </>

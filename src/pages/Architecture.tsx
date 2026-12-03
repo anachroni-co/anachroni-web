@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
+import { card, fadeUp, statusNote } from '../components/ui';
 
 const content = {
   en: {
@@ -96,13 +97,6 @@ const content = {
   }
 };
 
-const card = 'p-6 border rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 backdrop-blur-sm border-purple-500/20';
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6, delay }
-});
 
 const Architecture = () => {
   const { language } = useLanguage();
@@ -193,7 +187,7 @@ const Architecture = () => {
             </div>
           </motion.section>
 
-          <motion.section {...fadeUp()} className="mt-24 p-6 rounded-2xl border border-amber-500/30 bg-amber-900/10">
+          <motion.section {...fadeUp()} className={statusNote}>
             <h2 className="mb-3 text-xl font-light text-amber-200">{c.statusTitle}</h2>
             <p className="text-gray-300">{c.status}</p>
           </motion.section>
