@@ -108,15 +108,6 @@ export interface TeamAchievement {
   icon: string;
 }
 
-export interface ModelInfo {
-  title: string;
-  subtitle: string;
-  keyFeatures: string;
-  useCases: string;
-  features: string[];
-  cases: string[];
-}
-
 export interface Translations {
   navigation: {
     models: string;
@@ -137,9 +128,6 @@ export interface Translations {
   models: {
     title: string;
     subtitle: string;
-    model1B: ModelInfo;
-    model3B: ModelInfo;
-    model9B: ModelInfo;
   };
   architecture: {
     title: string;

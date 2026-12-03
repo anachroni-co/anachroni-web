@@ -60,107 +60,22 @@ export const translations = {
           },
           {
             title: 'Efficient & Sustainable',
-            description: 'Up to 80% reduction in energy consumption and operational costs',
+            description: 'CPU-first models that train and run without GPUs, cutting hardware and energy costs',
             icon: '🌱'
           }
         ]
       },
       ourModels: 'Our Models',
-      modelsPreview: 'Meet the CapibaraGPT family - efficient AI models designed for embedded systems and edge devices',
+      modelsPreview: 'CapibaraGPT v3: open-source models with Think-Anywhere reasoning, CPU-first inference and a curated multilingual corpus of ~1.1B tokens in Galician, Spanish, Portuguese and English',
       viewAllModels: 'View All Models'
     },
     models: {
-      title: 'CapibaraGPT Models',
-      subtitle: 'Our embedded AI models are designed for efficiency and performance, ranging from lightweight text processing to advanced multimodal capabilities.',
-      exploreDetails: 'Explore details',
-      model1B: {
-        title: 'CapibaraGPT 1B',
-        subtitle: 'Our lightweight text-only model optimized for embedded systems and edge devices.',
-        keyFeatures: 'Key Features',
-        useCases: 'Use Cases',
-        features: [
-          '1 billion parameters optimized for efficiency',
-          'Perfect for mobile and embedded devices',
-          'Ultra-low latency responses',
-          'Minimal power consumption'
-        ],
-        cases: [
-          'Mobile applications',
-          'IoT devices',
-          'Edge computing',
-          'Real-time text processing'
-        ],
-        specs: {
-          optimization: 'Optimization',
-          optimizationDesc: 'Designed for edge devices and embedded hardware',
-          latency: 'Latency',
-          latencyDesc: 'Ultra-low response times',
-          efficiency: 'Efficiency',
-          efficiencyDesc: 'Minimal power and memory consumption',
-          useCasesLabel: 'Use cases',
-          useCasesDesc: 'Mobile apps, IoT and real-time text processing'
-        }
-      },
-      model3B: {
-        title: 'CapibaraGPT 3B',
-        subtitle: 'Our balanced model offering advanced text processing capabilities with efficient resource usage.',
-        keyFeatures: 'Key Features',
-        useCases: 'Use Cases',
-        features: [
-          '3 billion parameters for enhanced performance',
-          'Advanced text processing capabilities',
-          'Improved context understanding',
-          'Efficient memory usage'
-        ],
-        cases: [
-          'Content generation',
-          'Text analysis',
-          'Document processing',
-          'Language understanding'
-        ],
-        specs: {
-          balance: 'Balance',
-          balanceDesc: 'Strong performance with efficient resource usage',
-          precision: 'Precision',
-          precisionDesc: 'Improved context understanding',
-          adaptability: 'Adaptability',
-          adaptabilityDesc: 'Easy to fine-tune for specific tasks',
-          useCasesLabel: 'Use cases',
-          useCasesDesc: 'Content generation, text analysis and document processing'
-        }
-      },
-      model9B: {
-        title: 'CapibaraGPT 9B',
-        subtitle: 'Our most advanced model with full multimodal capabilities and enhanced reasoning.',
-        keyFeatures: 'Key Features',
-        useCases: 'Use Cases',
-        features: [
-          '9 billion parameters for maximum performance',
-          'Full multimodal capabilities',
-          'Advanced image and text processing',
-          'Enhanced reasoning capabilities'
-        ],
-        cases: [
-          'Multimodal AI assistants',
-          'Image understanding',
-          'Complex reasoning tasks',
-          'Advanced AI applications'
-        ],
-        specs: {
-          power: 'Power',
-          powerDesc: 'Our largest model for maximum performance',
-          reasoning: 'Reasoning',
-          reasoningDesc: 'Enhanced multi-step reasoning',
-          creativity: 'Multimodality',
-          creativityDesc: 'Joint understanding of images and text',
-          useCasesLabel: 'Use cases',
-          useCasesDesc: 'Multimodal assistants and complex reasoning tasks'
-        }
-      }
+      title: 'CapibaraGPT v3',
+      subtitle: 'Our open-source model stack for research and real-world use: compact language models that reason where it matters, run on ordinary CPUs and keep improving from their own interactions.'
     },
     architecture: {
-      title: 'Core Architecture: Technical Overview',
-      subtitle: 'At the heart of CapibaraGPT lies a custom-optimized architecture built for edge and cloud environments. The core engine is designed to balance performance, modularity, and scalability with low memory and compute demands.'
+      title: 'Architecture',
+      subtitle: 'CapibaraGPT v3 is a modular Python stack covering the full model lifecycle: data pipelines, training, inference and evaluation, running on CPU, GPU or TPU from a single codebase.'
     },
     alignment: {
       title: 'Ethical Alignment & Bias Reduction',
@@ -552,107 +467,22 @@ export const translations = {
           },
           {
             title: 'Eficiente y Sostenible',
-            description: 'Hasta 80% de reducción en consumo de energía y costos operativos',
+            description: 'Modelos pensados para CPU que se entrenan y ejecutan sin GPU, reduciendo costes de hardware y energía',
             icon: '🌱'
           }
         ]
       },
       ourModels: 'Nuestros Modelos',
-      modelsPreview: 'Conoce la familia CapibaraGPT - modelos de IA eficientes diseñados para sistemas embebidos y dispositivos edge',
+      modelsPreview: 'CapibaraGPT v3: modelos open source con razonamiento Think-Anywhere, inferencia pensada para CPU y un corpus multilingüe curado de ~1.100 millones de tokens en gallego, español, portugués e inglés',
       viewAllModels: 'Ver Todos los Modelos'
     },
     models: {
-      title: 'Modelos CapibaraGPT',
-      subtitle: 'Nuestros modelos de IA embebida están diseñados para eficiencia y rendimiento, desde procesamiento de texto ligero hasta capacidades multimodales avanzadas.',
-      exploreDetails: 'Ver detalles',
-      model1B: {
-        title: 'CapibaraGPT 1B',
-        subtitle: 'Nuestro modelo ligero de solo texto optimizado para sistemas embebidos y dispositivos edge.',
-        keyFeatures: 'Características Principales',
-        useCases: 'Casos de Uso',
-        features: [
-          '1 billón de parámetros optimizados para eficiencia',
-          'Perfecto para dispositivos móviles y embebidos',
-          'Respuestas de ultra baja latencia',
-          'Consumo mínimo de energía'
-        ],
-        cases: [
-          'Aplicaciones móviles',
-          'Dispositivos IoT',
-          'Computación edge',
-          'Procesamiento de texto en tiempo real'
-        ],
-        specs: {
-          optimization: 'Optimización',
-          optimizationDesc: 'Diseñado para dispositivos edge y hardware embebido',
-          latency: 'Latencia',
-          latencyDesc: 'Tiempos de respuesta ultrabajos',
-          efficiency: 'Eficiencia',
-          efficiencyDesc: 'Consumo mínimo de energía y memoria',
-          useCasesLabel: 'Casos de uso',
-          useCasesDesc: 'Apps móviles, IoT y procesamiento de texto en tiempo real'
-        }
-      },
-      model3B: {
-        title: 'CapibaraGPT 3B',
-        subtitle: 'Nuestro modelo equilibrado que ofrece capacidades avanzadas de procesamiento de texto con uso eficiente de recursos.',
-        keyFeatures: 'Características Principales',
-        useCases: 'Casos de Uso',
-        features: [
-          '3 billones de parámetros para rendimiento mejorado',
-          'Capacidades avanzadas de procesamiento de texto',
-          'Mejor comprensión del contexto',
-          'Uso eficiente de memoria'
-        ],
-        cases: [
-          'Generación de contenido',
-          'Análisis de texto',
-          'Procesamiento de documentos',
-          'Comprensión del lenguaje'
-        ],
-        specs: {
-          balance: 'Equilibrio',
-          balanceDesc: 'Gran rendimiento con uso eficiente de recursos',
-          precision: 'Precisión',
-          precisionDesc: 'Mejor comprensión del contexto',
-          adaptability: 'Adaptabilidad',
-          adaptabilityDesc: 'Fácil de ajustar para tareas específicas',
-          useCasesLabel: 'Casos de uso',
-          useCasesDesc: 'Generación de contenido, análisis de texto y procesamiento de documentos'
-        }
-      },
-      model9B: {
-        title: 'CapibaraGPT 9B',
-        subtitle: 'Nuestro modelo más avanzado con capacidades multimodales completas y razonamiento mejorado.',
-        keyFeatures: 'Características Principales',
-        useCases: 'Casos de Uso',
-        features: [
-          '9 billones de parámetros para máximo rendimiento',
-          'Capacidades multimodales completas',
-          'Procesamiento avanzado de imagen y texto',
-          'Capacidades de razonamiento mejoradas'
-        ],
-        cases: [
-          'Asistentes de IA multimodal',
-          'Comprensión de imágenes',
-          'Tareas de razonamiento complejo',
-          'Aplicaciones avanzadas de IA'
-        ],
-        specs: {
-          power: 'Potencia',
-          powerDesc: 'Nuestro modelo más grande para el máximo rendimiento',
-          reasoning: 'Razonamiento',
-          reasoningDesc: 'Razonamiento en varios pasos mejorado',
-          creativity: 'Multimodalidad',
-          creativityDesc: 'Comprensión conjunta de imagen y texto',
-          useCasesLabel: 'Casos de uso',
-          useCasesDesc: 'Asistentes multimodales y tareas de razonamiento complejo'
-        }
-      }
+      title: 'CapibaraGPT v3',
+      subtitle: 'Nuestra plataforma de modelos open source para investigación y uso real: modelos de lenguaje compactos que razonan donde importa, funcionan en CPUs normales y siguen mejorando a partir de sus propias interacciones.'
     },
     architecture: {
-      title: 'Arquitectura Central: Visión Técnica',
-      subtitle: 'En el corazón de CapibaraGPT se encuentra una arquitectura optimizada personalizada construida para entornos edge y cloud. El motor central está diseñado para equilibrar rendimiento, modularidad y escalabilidad con bajas demandas de memoria y computación.'
+      title: 'Arquitectura',
+      subtitle: 'CapibaraGPT v3 es una plataforma modular en Python que cubre todo el ciclo de vida del modelo: datos, entrenamiento, inferencia y evaluación, en CPU, GPU o TPU con un mismo código.'
     },
     alignment: {
       title: 'Alineación Ética y Reducción de Sesgos',

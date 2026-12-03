@@ -22,27 +22,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/models" />
   </url>
   
-  <url>
-    <loc>https://anachroni.co/models/1b</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://anachroni.co/models/3b</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://anachroni.co/models/9b</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
   <!-- Architecture -->
   <url>
     <loc>https://anachroni.co/architecture</loc>

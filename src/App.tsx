@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import emailjs from '@emailjs/browser';
 import Models from './pages/Models';
-import Model1B from './pages/models/Model1B';
-import Model3B from './pages/models/Model3B';
-import Model9B from './pages/models/Model9B';
 import ExperimentalLayers from './pages/ExperimentalLayers';
 import Architecture from './pages/Architecture';
 import Alignment from './pages/Alignment';
@@ -152,9 +149,7 @@ const AppContent = () => {
       <div className="pt-32">
         <Routes>
           <Route path="/models" element={<Models />} />
-          <Route path="/models/1b" element={<Model1B />} />
-          <Route path="/models/3b" element={<Model3B />} />
-          <Route path="/models/9b" element={<Model9B />} />
+          <Route path="/models/*" element={<Navigate to="/models" replace />} />
           <Route path="*" element={<NotFound />} />
           <Route path="/experimental-layers" element={<ExperimentalLayers />} />
           <Route path="/architecture" element={<Architecture />} />
