@@ -29,10 +29,12 @@ const Contact = () => {
   });
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorDetail, setErrorDetail] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('idle');
+    setErrorDetail('');
     setIsSubmitting(true);
     
     try {
@@ -57,6 +59,8 @@ const Contact = () => {
       setFormData({ name: '', email: '', company: '', message: '' });
     } catch (error) {
       console.error('Error sending email:', error);
+      const { status: code, text } = (error ?? {}) as { status?: number; text?: string };
+      setErrorDetail(code ? `${code}: ${text ?? ''}` : String(error));
       setStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -210,6 +214,7 @@ const Contact = () => {
                   {status === 'error' && (
                     <div className="alert-neumorphic-error text-center">
                       {t.contact.investment.form.error}
+                      {errorDetail && <p className="mt-2 text-xs opacity-70">{errorDetail}</p>}
                     </div>
                   )}
                 </form>
