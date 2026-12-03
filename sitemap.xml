@@ -14,6 +14,14 @@
   
   <!-- Models -->
   <url>
+    <loc>https://anachroni.co/capibara6</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/capibara6" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/capibara6" />
+  </url>
+  <url>
     <loc>https://anachroni.co/models</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
