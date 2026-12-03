@@ -72,6 +72,7 @@ export const translations = {
     models: {
       title: 'CapibaraGPT Models',
       subtitle: 'Our embedded AI models are designed for efficiency and performance, ranging from lightweight text processing to advanced multimodal capabilities.',
+      exploreDetails: 'Explore details',
       model1B: {
         title: 'CapibaraGPT 1B',
         subtitle: 'Our lightweight text-only model optimized for embedded systems and edge devices.',
@@ -88,7 +89,17 @@ export const translations = {
           'IoT devices',
           'Edge computing',
           'Real-time text processing'
-        ]
+        ],
+        specs: {
+          optimization: 'Optimization',
+          optimizationDesc: 'Designed for edge devices and embedded hardware',
+          latency: 'Latency',
+          latencyDesc: 'Ultra-low response times',
+          efficiency: 'Efficiency',
+          efficiencyDesc: 'Minimal power and memory consumption',
+          useCasesLabel: 'Use cases',
+          useCasesDesc: 'Mobile apps, IoT and real-time text processing'
+        }
       },
       model3B: {
         title: 'CapibaraGPT 3B',
@@ -106,7 +117,17 @@ export const translations = {
           'Text analysis',
           'Document processing',
           'Language understanding'
-        ]
+        ],
+        specs: {
+          balance: 'Balance',
+          balanceDesc: 'Strong performance with efficient resource usage',
+          precision: 'Precision',
+          precisionDesc: 'Improved context understanding',
+          adaptability: 'Adaptability',
+          adaptabilityDesc: 'Easy to fine-tune for specific tasks',
+          useCasesLabel: 'Use cases',
+          useCasesDesc: 'Content generation, text analysis and document processing'
+        }
       },
       model9B: {
         title: 'CapibaraGPT 9B',
@@ -124,7 +145,17 @@ export const translations = {
           'Image understanding',
           'Complex reasoning tasks',
           'Advanced AI applications'
-        ]
+        ],
+        specs: {
+          power: 'Power',
+          powerDesc: 'Our largest model for maximum performance',
+          reasoning: 'Reasoning',
+          reasoningDesc: 'Enhanced multi-step reasoning',
+          creativity: 'Multimodality',
+          creativityDesc: 'Joint understanding of images and text',
+          useCasesLabel: 'Use cases',
+          useCasesDesc: 'Multimodal assistants and complex reasoning tasks'
+        }
       }
     },
     architecture: {
@@ -533,6 +564,7 @@ export const translations = {
     models: {
       title: 'Modelos CapibaraGPT',
       subtitle: 'Nuestros modelos de IA embebida están diseñados para eficiencia y rendimiento, desde procesamiento de texto ligero hasta capacidades multimodales avanzadas.',
+      exploreDetails: 'Ver detalles',
       model1B: {
         title: 'CapibaraGPT 1B',
         subtitle: 'Nuestro modelo ligero de solo texto optimizado para sistemas embebidos y dispositivos edge.',
@@ -549,7 +581,17 @@ export const translations = {
           'Dispositivos IoT',
           'Computación edge',
           'Procesamiento de texto en tiempo real'
-        ]
+        ],
+        specs: {
+          optimization: 'Optimización',
+          optimizationDesc: 'Diseñado para dispositivos edge y hardware embebido',
+          latency: 'Latencia',
+          latencyDesc: 'Tiempos de respuesta ultrabajos',
+          efficiency: 'Eficiencia',
+          efficiencyDesc: 'Consumo mínimo de energía y memoria',
+          useCasesLabel: 'Casos de uso',
+          useCasesDesc: 'Apps móviles, IoT y procesamiento de texto en tiempo real'
+        }
       },
       model3B: {
         title: 'CapibaraGPT 3B',
@@ -567,7 +609,17 @@ export const translations = {
           'Análisis de texto',
           'Procesamiento de documentos',
           'Comprensión del lenguaje'
-        ]
+        ],
+        specs: {
+          balance: 'Equilibrio',
+          balanceDesc: 'Gran rendimiento con uso eficiente de recursos',
+          precision: 'Precisión',
+          precisionDesc: 'Mejor comprensión del contexto',
+          adaptability: 'Adaptabilidad',
+          adaptabilityDesc: 'Fácil de ajustar para tareas específicas',
+          useCasesLabel: 'Casos de uso',
+          useCasesDesc: 'Generación de contenido, análisis de texto y procesamiento de documentos'
+        }
       },
       model9B: {
         title: 'CapibaraGPT 9B',
@@ -585,7 +637,17 @@ export const translations = {
           'Comprensión de imágenes',
           'Tareas de razonamiento complejo',
           'Aplicaciones avanzadas de IA'
-        ]
+        ],
+        specs: {
+          power: 'Potencia',
+          powerDesc: 'Nuestro modelo más grande para el máximo rendimiento',
+          reasoning: 'Razonamiento',
+          reasoningDesc: 'Razonamiento en varios pasos mejorado',
+          creativity: 'Multimodalidad',
+          creativityDesc: 'Comprensión conjunta de imagen y texto',
+          useCasesLabel: 'Casos de uso',
+          useCasesDesc: 'Asistentes multimodales y tareas de razonamiento complejo'
+        }
       }
     },
     architecture: {
