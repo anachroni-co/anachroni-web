@@ -1,67 +1,78 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
+import { card, fadeUp } from '../components/ui';
+
+const founders = [
+  { name: 'Marco Durán Cabobianco', initials: 'MD', linkedin: 'https://www.linkedin.com/in/marco-duran-ai/' },
+  { name: 'Alexia Ruíz Aleman', initials: 'AR', linkedin: 'https://www.linkedin.com/in/ruiz-aleman/' }
+];
+
+const achievementIcons: Record<string, string> = {
+  'google-logo.png': '🚀',
+  'enisa-logo.png': '💡',
+  'xunta-logo.png': '🏛️',
+  'spanish-government-logo.png': '🇪🇸'
+};
 
 const Team = () => {
   const { language } = useLanguage();
   const t = translations[language];
 
-  const achievementIcons: Record<string, string> = {
-    'google-logo.png': '🚀',
-    'enisa-logo.png': '💡',
-    'xunta-logo.png': '🏛️',
-    'spanish-government-logo.png': '🇪🇸'
-  };
-
   return (
     <>
-      <SEO 
+      <SEO
         title={t.team.title}
         description={t.team.subtitle}
-        keywords={[
-          "AI Team", "Deep Tech", "Spanish Startup",
-          "Machine Learning", "Neuroscience", "Philosophy",
-          "Embedded Systems", "AI Research", "Innovation"
-        ]}
+        keywords={['Anachroni', 'Founders', 'Marco Durán Cabobianco', 'Alexia Ruíz Aleman', 'Spanish AI Startup', 'Deep Tech', 'Galicia']}
         lang={language}
       />
       <div className="min-h-screen px-6 pt-24 pb-32">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <h1 className="flex items-center gap-3 mb-6 text-4xl font-light md:text-5xl">
               <span>👥</span> {t.team.title}
             </h1>
-            <p className="max-w-3xl mb-12 text-xl text-gray-300">
-              {t.team.subtitle}
-            </p>
+            <p className="max-w-3xl mb-16 text-xl text-gray-300">{t.team.subtitle}</p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-16"
-          >
-            <h2 className="mb-8 text-2xl font-light">
-              {t.team.title} is currently:
-            </h2>
+          <motion.section {...fadeUp()} className="mb-24">
+            <h2 className="mb-8 text-3xl font-light">{t.team.foundersTitle}</h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {founders.map(f => (
+                <div key={f.name} className={`${card} flex items-center gap-6`}>
+                  <div className="flex items-center justify-center flex-shrink-0 w-20 h-20 text-2xl font-light rounded-full bg-gradient-to-br from-purple-600 to-indigo-600">
+                    {f.initials}
+                  </div>
+                  <div>
+                    <h3 className="mb-1 text-2xl font-light">{f.name}</h3>
+                    <p className="mb-3 text-purple-300">{t.team.founderRole}</p>
+                    <a
+                      href={f.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-gray-300 transition-colors hover:text-white"
+                      aria-label={`LinkedIn — ${f.name}`}
+                    >
+                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+                      </svg>
+                      LinkedIn
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mb-16">
+            <h2 className="mb-8 text-3xl font-light">{t.team.backingTitle}</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {t.team.achievements.map((achievement, index) => (
-                <motion.div
-                  key={achievement.title}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 + 0.4 }}
-                  className="p-6 border bg-gradient-to-br from-purple-900/30 to-purple-800/10 rounded-xl backdrop-blur-sm border-purple-500/20"
-                >
+                <motion.div key={achievement.title} {...fadeUp(index * 0.05)} className={card}>
                   <div className="flex items-start gap-4">
-                    <span className="flex items-center justify-center w-12 h-12 text-2xl rounded-lg bg-purple-900/30">
+                    <span className="flex items-center justify-center flex-shrink-0 w-12 h-12 text-2xl rounded-lg bg-purple-900/30">
                       {achievementIcons[achievement.icon]}
                     </span>
                     <div>
@@ -72,17 +83,10 @@ const Team = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </motion.section>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="max-w-2xl mx-auto text-center"
-          >
-            <p className="text-xl italic text-gray-300">
-              {t.team.mission}
-            </p>
+          <motion.div {...fadeUp()} className="max-w-2xl mx-auto mt-24 text-center">
+            <p className="text-xl italic text-gray-300">{t.team.mission}</p>
           </motion.div>
         </div>
       </div>

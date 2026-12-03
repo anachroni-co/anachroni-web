@@ -24,9 +24,14 @@ emailjs.init('zJ7nDvt98s4zz0HYu');
 const organizationSchema = {
   name: "Anachroni",
   url: "https://anachroni.co",
-  logo: "https://anachroni.ai/LogoGuayT.png",
+  logo: "https://anachroni.co/LogoGuayT.png",
   sameAs: [
-    "https://linkedin.com/company/anachroni"
+    "https://linkedin.com/company/anachroni",
+    "https://github.com/anachroni-co"
+  ],
+  founder: [
+    { "@type": "Person", name: "Marco Durán Cabobianco", sameAs: "https://www.linkedin.com/in/marco-duran-ai/" },
+    { "@type": "Person", name: "Alexia Ruíz Aleman", sameAs: "https://www.linkedin.com/in/ruiz-aleman/" }
   ]
 };
 
