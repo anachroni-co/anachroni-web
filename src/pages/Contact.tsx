@@ -283,7 +283,7 @@ const Contact = () => {
             <h2 className="mb-8 text-2xl font-light">
               {t.contact.businessModel.title}
             </h2>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-3">
               {t.contact.businessModel.points.map((point: Point, index: number) => (
                 <motion.div
                   key={point.title}

@@ -1,0 +1,210 @@
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
+import SEO from '../components/SEO';
+import { card, fadeUp, statusNote } from '../components/ui';
+
+const content = {
+  en: {
+    seoTitle: 'Capibara6 — AI agents that do real work for your business',
+    title: 'Capibara6',
+    tagline: 'AI agents that do real work for your business',
+    subtitle: 'One chat that sends emails, books meetings, updates your CRM, issues invoices, replies on WhatsApp and builds reports — with every answer backed by what actually happened, never by what the model imagines.',
+    status: 'Closed beta with testers',
+    cta: 'Request beta access',
+    ctaSecondary: 'See the open-source model',
+    stats: [
+      ['94', 'function-calling tools'],
+      ['30+', 'integrations'],
+      ['1', 'isolated workspace per user'],
+      ['3', 'deployment modes']
+    ],
+    pillarsTitle: 'Why Capibara6 is different',
+    pillars: [
+      ['🧭', 'Answers anchored to reality', 'Every message becomes a verifiable plan (intent → plan → capability → artifact → event). What you see comes from the real tool result, and each answer carries a plan you can open and ask "why did you do that?".'],
+      ['🔐', 'Your own isolated workspace', 'Each user gets their own knowledge base, automation instance, ERP database, CRM access, credentials, artifacts and memory. Nothing crosses between users.'],
+      ['🧠', 'Learns how you work', 'An auditable memory remembers preferences across sessions, with full provenance — and discards anything that looks like a credential.'],
+      ['🔁', 'Never stuck on one provider', 'The planner falls back automatically across several LLM providers, cloud or local, when one is rate-limited or down.'],
+      ['📊', 'Dashboards in plain language', 'Ask "put my WhatsApp inbox on top" and get a live panel backed by a real tool.'],
+      ['📄', 'Everything it creates, findable', 'Charts, PDFs, Word documents and audio are stored, indexed and searchable in natural language.']
+    ],
+    toolsTitle: 'Connected to the tools your business already uses',
+    tools: [
+      ['Google Workspace', 'Gmail, Calendar, Drive, Docs and Sheets'],
+      ['WhatsApp', 'Messages, media and voice notes, via OpenWA or Meta Business Cloud'],
+      ['Twenty CRM', 'Contacts, deals and pipeline'],
+      ['Odoo 17 + VeriFactu', 'ERP and Spanish e-invoicing (AEAT)'],
+      ['Mautic & n8n', 'Marketing campaigns and workflow automation'],
+      ['Web & code', 'Fast browsing, web search and secure code sandboxes'],
+      ['Agent teams', 'Swarm, side-by-side model comparison and CrewAI teams'],
+      ['MCP', 'Connect any Model Context Protocol server']
+    ],
+    deployTitle: 'Deploy it your way',
+    deploy: [
+      ['☁️', 'SaaS', 'Managed in the cloud with fast commercial models. Nothing to install.'],
+      ['🏢', 'On-premise, offline', 'Runs on your own server with local open-source models. No data leaves your network.'],
+      ['🔀', 'Hybrid', 'Local models plus the cloud providers you allow. Every outbound connection is declared and can require approval.']
+    ],
+    securityTitle: 'Security by default',
+    security: [
+      'Tools run only with each user\'s own credentials',
+      'Per-user, expiring links for generated files',
+      'Fail-closed authentication and token revocation',
+      'Network guard that logs or blocks every outbound connection',
+      'Data export compatible with the Data Transfer Project'
+    ],
+    noteTitle: 'Current status',
+    note: 'Capibara6 is in a closed beta with testers. Some integrations are still being hardened. Want to try it with your team? Get in touch.'
+  },
+  es: {
+    seoTitle: 'Capibara6 — Agentes de IA que hacen trabajo real para tu empresa',
+    title: 'Capibara6',
+    tagline: 'Agentes de IA que hacen trabajo real para tu empresa',
+    subtitle: 'Un solo chat que envía correos, agenda reuniones, actualiza tu CRM, emite facturas, responde por WhatsApp y prepara informes, y donde cada respuesta se basa en lo que de verdad ha pasado, nunca en lo que imagina el modelo.',
+    status: 'Beta cerrada con testers',
+    cta: 'Solicitar acceso a la beta',
+    ctaSecondary: 'Ver el modelo open source',
+    stats: [
+      ['94', 'herramientas que puede usar'],
+      ['30+', 'integraciones'],
+      ['1', 'espacio aislado por usuario'],
+      ['3', 'formas de desplegarlo']
+    ],
+    pillarsTitle: 'Qué hace diferente a Capibara6',
+    pillars: [
+      ['🧭', 'Respuestas ancladas a la realidad', 'Cada mensaje se convierte en un plan verificable (intención → plan → capacidad → artefacto → evento). Lo que ves sale del resultado real de la herramienta, y cada respuesta lleva un plan que puedes abrir y preguntar "¿por qué hiciste eso?".'],
+      ['🔐', 'Tu propio espacio aislado', 'Cada usuario tiene su propia base de conocimiento, instancia de automatización, base de datos del ERP, acceso al CRM, credenciales, documentos y memoria. Nada pasa de un usuario a otro.'],
+      ['🧠', 'Aprende cómo trabajas', 'Una memoria auditable recuerda tus preferencias entre sesiones, con su origen completo, y descarta todo lo que parezca una credencial.'],
+      ['🔁', 'Nunca depende de un único proveedor', 'El planificador cambia automáticamente entre varios proveedores de modelos, en la nube o locales, cuando uno está saturado o caído.'],
+      ['📊', 'Paneles en lenguaje natural', 'Pide "pon mi bandeja de WhatsApp arriba" y obtienes un panel en vivo conectado a una herramienta real.'],
+      ['📄', 'Todo lo que crea, a mano', 'Gráficos, PDFs, documentos Word y audios se guardan, se indexan y se encuentran preguntando en lenguaje natural.']
+    ],
+    toolsTitle: 'Conectado a las herramientas que ya usa tu empresa',
+    tools: [
+      ['Google Workspace', 'Gmail, Calendar, Drive, Docs y Sheets'],
+      ['WhatsApp', 'Mensajes, archivos y notas de voz, con OpenWA o Meta Business Cloud'],
+      ['Twenty CRM', 'Contactos, oportunidades y pipeline'],
+      ['Odoo 17 + VeriFactu', 'ERP y facturación electrónica (AEAT)'],
+      ['Mautic y n8n', 'Campañas de marketing y automatización de flujos'],
+      ['Web y código', 'Navegación rápida, búsqueda web y entornos seguros para ejecutar código'],
+      ['Equipos de agentes', 'Swarm, comparación de modelos lado a lado y equipos CrewAI'],
+      ['MCP', 'Conecta cualquier servidor Model Context Protocol']
+    ],
+    deployTitle: 'Despliégalo como prefieras',
+    deploy: [
+      ['☁️', 'SaaS', 'Gestionado en la nube con modelos comerciales rápidos. Sin instalar nada.'],
+      ['🏢', 'On-premise sin conexión', 'En tu propio servidor con modelos open source locales. Ningún dato sale de tu red.'],
+      ['🔀', 'Híbrido', 'Modelos locales más los proveedores en la nube que autorices. Cada conexión saliente está declarada y puede requerir aprobación.']
+    ],
+    securityTitle: 'Seguridad por defecto',
+    security: [
+      'Las herramientas solo usan las credenciales de cada usuario',
+      'Enlaces personales y con caducidad para los archivos generados',
+      'Autenticación que falla cerrada y revocación de tokens',
+      'Control de red que registra o bloquea cada conexión saliente',
+      'Exportación de datos compatible con el Data Transfer Project'
+    ],
+    noteTitle: 'Estado actual',
+    note: 'Capibara6 está en beta cerrada con testers. Algunas integraciones se siguen afinando. ¿Quieres probarlo con tu equipo? Escríbenos.'
+  }
+};
+
+const Capibara6 = () => {
+  const { language } = useLanguage();
+  const c = content[language];
+
+  return (
+    <>
+      <SEO
+        title={c.seoTitle}
+        description={c.subtitle}
+        keywords={['Capibara6', 'AI agents', 'Business automation', 'WhatsApp', 'CRM', 'Odoo', 'VeriFactu', 'On-premise AI', 'Multi-tenant']}
+        lang={language}
+      />
+      <div className="px-6 pt-24 pb-32 min-h-screen">
+        <div className="mx-auto max-w-6xl">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            <p className="inline-block mb-6 px-4 py-2 text-sm rounded-full border border-green-500/40 bg-green-900/20 text-green-200">{c.status}</p>
+            <h1 className="mb-4 text-5xl font-light md:text-6xl">{c.title}</h1>
+            <p className="mb-6 text-2xl font-light text-purple-200 md:text-3xl">{c.tagline}</p>
+            <p className="mb-10 max-w-4xl text-xl leading-relaxed text-gray-300">{c.subtitle}</p>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Link to="/contact" className="px-6 py-3 text-center rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition-all">
+                {c.cta}
+              </Link>
+              <Link to="/models" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
+                {c.ctaSecondary}
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.section {...fadeUp()} className="mt-20 grid gap-6 grid-cols-2 md:grid-cols-4">
+            {c.stats.map(([value, label]) => (
+              <div key={label} className={`${card} text-center`}>
+                <div className="mb-2 text-4xl font-light text-purple-300">{value}</div>
+                <div className="text-gray-300">{label}</div>
+              </div>
+            ))}
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-10 text-3xl font-light md:text-4xl">{c.pillarsTitle}</h2>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {c.pillars.map(([icon, title, desc], i) => (
+                <motion.div key={title} {...fadeUp(i * 0.04)} className={card}>
+                  <div className="mb-3 text-3xl">{icon}</div>
+                  <h3 className="mb-3 text-xl font-light">{title}</h3>
+                  <p className="text-gray-300">{desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-10 text-3xl font-light md:text-4xl">{c.toolsTitle}</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {c.tools.map(([name, desc]) => (
+                <div key={name} className={card}>
+                  <h3 className="mb-2 text-lg font-light text-white">{name}</h3>
+                  <p className="text-sm text-gray-300">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-10 text-3xl font-light md:text-4xl">{c.deployTitle}</h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              {c.deploy.map(([icon, title, desc]) => (
+                <div key={title} className={card}>
+                  <div className="mb-3 text-3xl">{icon}</div>
+                  <h3 className="mb-2 text-xl font-light">{title}</h3>
+                  <p className="text-gray-300">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-8 text-3xl font-light md:text-4xl">{c.securityTitle}</h2>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {c.security.map(item => (
+                <li key={item} className={`${card} flex items-center gap-3`}>
+                  <span className="text-green-400">✓</span>
+                  <span className="text-gray-200">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className={statusNote}>
+            <h2 className="mb-3 text-xl font-light text-amber-200">{c.noteTitle}</h2>
+            <p className="text-gray-300">{c.note}</p>
+          </motion.section>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Capibara6;

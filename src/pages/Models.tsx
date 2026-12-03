@@ -12,6 +12,8 @@ const content = {
     status: 'Active research codebase · Open source · Dual license (open + commercial)',
     repo: 'View on GitHub',
     architecture: 'See the architecture',
+    layers: 'Layers & submodels',
+    relation: 'CapibaraGPT is our research foundation model. Looking for a ready-to-use product for your business? See',
     capabilitiesTitle: 'What makes CapibaraGPT v3 different',
     capabilities: [
       { icon: '💭', title: 'Think-Anywhere reasoning', description: 'The model can insert reasoning blocks at any point while generating, spending compute exactly where the task is hardest. Based on "Think Anywhere in Code Generation" (2026), trained with GRPO rewards.' },
@@ -52,6 +54,8 @@ const content = {
     status: 'Código de investigación activo · Open source · Licencia dual (abierta + comercial)',
     repo: 'Ver en GitHub',
     architecture: 'Ver la arquitectura',
+    layers: 'Capas y submodelos',
+    relation: 'CapibaraGPT es nuestro modelo fundacional de investigación. ¿Buscas un producto listo para usar en tu empresa? Mira',
     capabilitiesTitle: 'Qué hace diferente a CapibaraGPT v3',
     capabilities: [
       { icon: '💭', title: 'Razonamiento Think-Anywhere', description: 'El modelo puede insertar bloques de razonamiento en cualquier punto de la generación, dedicando cómputo justo donde la tarea es más difícil. Basado en "Think Anywhere in Code Generation" (2026) y entrenado con recompensas GRPO.' },
@@ -151,7 +155,13 @@ const Models = () => {
               <Link to="/architecture" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
                 {c.architecture}
               </Link>
+              <Link to="/experimental-layers" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
+                {c.layers}
+              </Link>
             </div>
+            <p className="mt-6 text-gray-400">
+              {c.relation} <Link to="/capibara6" className="text-purple-300 underline hover:text-white">Capibara6</Link>.
+            </p>
           </motion.div>
 
           <motion.section {...fadeUp()} className="mt-24">

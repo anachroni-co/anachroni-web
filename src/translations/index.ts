@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     navigation: {
-      models: 'Models',
+      models: 'CapibaraGPT',
       architecture: 'Architecture',
       experimentalLayers: 'Layers',
       alignment: 'Alignment',
@@ -13,8 +13,8 @@ export const translations = {
     home: {
       title: 'AI Models Designed for Your Specific Tasks',
       subtitle: 'Anachroni designs and trains custom AI models optimized for your specific needs. We use the best curated datasets and the most optimized open-source models.',
-      exploreModels: 'Explore Models',
-      getAccess: 'Get Access',
+      exploreModels: 'Discover Capibara6',
+      getAccess: 'Contact us',
       services: {
         title: 'What We Do',
         items: [
@@ -54,7 +54,7 @@ export const translations = {
             icon: '✨'
           },
           {
-            title: 'Proven Technology',
+            title: 'Solid Open-Source Foundations',
             description: 'Built on cutting-edge open-source foundations with proprietary optimizations',
             icon: '🚀'
           },
@@ -65,9 +65,28 @@ export const translations = {
           }
         ]
       },
-      ourModels: 'Our Models',
-      modelsPreview: 'CapibaraGPT v3: open-source models with Think-Anywhere reasoning, CPU-first inference and a curated multilingual corpus of ~1.1B tokens in Galician, Spanish, Portuguese and English',
-      viewAllModels: 'View All Models'
+      products: {
+        title: "Our Products",
+        subtitle: "Two products from the same team: a commercial platform for businesses and the open-source model behind our research.",
+        items: [
+          {
+            name: "Capibara6",
+            badge: "Commercial product · Closed beta",
+            tagline: "AI agents that do real work for your business",
+            description: "One chat connected to 94 tools across Google Workspace, WhatsApp, CRM, ERP with e-invoicing and marketing automation. Answers anchored to real results, an isolated workspace per user, and SaaS, on-premise or hybrid deployment.",
+            cta: "Discover Capibara6",
+            link: "/capibara6"
+          },
+          {
+            name: "CapibaraGPT",
+            badge: "Foundation model · Open source",
+            tagline: "Our open-source foundation model for research",
+            description: "Compact models with Think-Anywhere reasoning, CPU-first training and inference, and a curated multilingual corpus of ~1.1B tokens in Galician, Spanish, Portuguese and English.",
+            cta: "Explore CapibaraGPT",
+            link: "/models"
+          }
+        ]
+      }
     },
     models: {
       title: 'CapibaraGPT v3',
@@ -118,6 +137,7 @@ export const translations = {
         title: "Investment Opportunities",
         whyInvest: "Why Invest in Anachroni?",
         reasons: [
+          "Capibara6, our commercial platform, already in closed beta with testers",
           "Part of Google for Startups program",
           "Backed by ENISA and Spanish Government",
           "Clear focus: compact, task-specific models that run on ordinary CPUs",
@@ -161,6 +181,11 @@ export const translations = {
       businessModel: {
         title: "Business Model",
         points: [
+          {
+            title: "Capibara6",
+            description: "Access to our AI agent platform, as SaaS or deployed on-premise or hybrid in the client's infrastructure.",
+            icon: "🦫"
+          },
           {
             title: "Custom Models",
             description: "We design and train models for each client's specific tasks, on curated datasets and optimized open-source models.",
@@ -207,7 +232,7 @@ export const translations = {
   },
   es: {
     navigation: {
-      models: 'Modelos',
+      models: 'CapibaraGPT',
       architecture: 'Arquitectura',
       experimentalLayers: 'Capas',
       alignment: 'Alineamiento',
@@ -219,8 +244,8 @@ export const translations = {
     home: {
       title: 'Modelos de IA Diseñados para tus Tareas Específicas',
       subtitle: 'Anachroni diseña y entrena modelos de IA personalizados optimizados para tus necesidades específicas. Usamos los mejores datasets curados y los modelos open-source más optimizados.',
-      exploreModels: 'Explorar Modelos',
-      getAccess: 'Obtener Acceso',
+      exploreModels: 'Descubre Capibara6',
+      getAccess: 'Contacta con nosotros',
       services: {
         title: 'Qué Hacemos',
         items: [
@@ -260,7 +285,7 @@ export const translations = {
             icon: '✨'
           },
           {
-            title: 'Tecnología Probada',
+            title: 'Bases open source sólidas',
             description: 'Construido sobre fundamentos open-source de vanguardia con optimizaciones propietarias',
             icon: '🚀'
           },
@@ -271,9 +296,28 @@ export const translations = {
           }
         ]
       },
-      ourModels: 'Nuestros Modelos',
-      modelsPreview: 'CapibaraGPT v3: modelos open source con razonamiento Think-Anywhere, inferencia pensada para CPU y un corpus multilingüe curado de ~1.100 millones de tokens en gallego, español, portugués e inglés',
-      viewAllModels: 'Ver Todos los Modelos'
+      products: {
+        title: "Nuestros productos",
+        subtitle: "Dos productos del mismo equipo: una plataforma comercial para empresas y el modelo open source que sostiene nuestra investigación.",
+        items: [
+          {
+            name: "Capibara6",
+            badge: "Producto comercial · Beta cerrada",
+            tagline: "Agentes de IA que hacen trabajo real para tu empresa",
+            description: "Un solo chat conectado a 94 herramientas: Google Workspace, WhatsApp, CRM, ERP con facturación electrónica y automatización de marketing. Respuestas basadas en resultados reales, un espacio aislado por usuario y despliegue SaaS, on-premise o híbrido.",
+            cta: "Descubre Capibara6",
+            link: "/capibara6"
+          },
+          {
+            name: "CapibaraGPT",
+            badge: "Modelo fundacional · Open source",
+            tagline: "Nuestro modelo fundacional open source para investigación",
+            description: "Modelos compactos con razonamiento Think-Anywhere, entrenamiento e inferencia pensados para CPU y un corpus multilingüe curado de ~1.100 millones de tokens en gallego, español, portugués e inglés.",
+            cta: "Explora CapibaraGPT",
+            link: "/models"
+          }
+        ]
+      }
     },
     models: {
       title: 'CapibaraGPT v3',
@@ -324,6 +368,7 @@ export const translations = {
         title: "Oportunidades de Inversión",
         whyInvest: "¿Por qué invertir en Anachroni?",
         reasons: [
+          "Capibara6, nuestra plataforma comercial, ya en beta cerrada con testers",
           "Parte del programa Google for Startups",
           "Apoyados por ENISA y el Gobierno Español",
           "Enfoque claro: modelos compactos para tareas concretas que funcionan en CPUs normales",
@@ -367,6 +412,11 @@ export const translations = {
       businessModel: {
         title: "Modelo de Negocio",
         points: [
+          {
+            title: "Capibara6",
+            description: "Acceso a nuestra plataforma de agentes de IA, como SaaS o desplegada on-premise o en híbrido en la infraestructura del cliente.",
+            icon: "🦫"
+          },
           {
             title: "Modelos a medida",
             description: "Diseñamos y entrenamos modelos para las tareas concretas de cada cliente, con datasets curados y modelos open source optimizados.",

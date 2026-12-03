@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-ro
 import { HelmetProvider } from 'react-helmet-async';
 import emailjs from '@emailjs/browser';
 import Models from './pages/Models';
+import Capibara6 from './pages/Capibara6';
 import ExperimentalLayers from './pages/ExperimentalLayers';
 import Architecture from './pages/Architecture';
 import Alignment from './pages/Alignment';
@@ -13,7 +14,6 @@ import Legal from './pages/Legal';
 import Sustainability from './pages/Sustainability';
 import SEO from './components/SEO';
 import SchemaMarkup from './components/SchemaMarkup';
-import { multimodal, safe, embedded, google } from './assets';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { translations } from './translations';
 import NotFound from './pages/NotFound';
@@ -35,26 +35,20 @@ const organizationSchema = {
   ]
 };
 
-const tooltipContent = {
-  multimodal: {
-    title: "CapibaraMultimodal",
-    description: "Advanced model that processes text, images, and audio simultaneously. Perfect for applications requiring multimodal understanding and rich content generation."
-  },
-  safe: {
-    title: "CapibaraSafe",
-    description: "Version optimized for safety and ethical alignment. Includes robust filters and control mechanisms to ensure safe and responsible responses."
-  },
-  embedded: {
-    title: "CapibaraEmbedded",
-    description: "Specifically designed for edge devices and embedded systems. Optimized for low resource consumption while maintaining high performance."
-  }
-};
 
 const AppContent = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
   const { language } = useLanguage();
   const t = translations[language];
+  const navLinks: [string, string][] = [
+    ['/capibara6', 'Capibara6'],
+    ['/models', t.navigation.models],
+    ['/architecture', t.navigation.architecture],
+    ['/alignment', t.navigation.alignment],
+    ['/sustainability', t.navigation.sustainability],
+    ['/team', t.navigation.team],
+    ['/contact', t.navigation.contact]
+  ];
 
   return (
     <div className="min-h-screen overflow-hidden text-white bg-gradient-to-br from-purple-900 via-black to-black">
@@ -84,13 +78,9 @@ const AppContent = () => {
           
           {/* Desktop Menu */}
           <div className="items-center justify-end flex-1 hidden py-3 space-x-4 text-sm font-light sm:space-x-6 sm:text-base md:flex sm:py-4">
-            <Link to="/models" className="transition-opacity hover:opacity-70">{t.navigation.models}</Link>
-            <Link to="/architecture" className="transition-opacity hover:opacity-70">{t.navigation.architecture}</Link>
-            <Link to="/experimental-layers" className="transition-opacity hover:opacity-70">{t.navigation.experimentalLayers}</Link>
-            <Link to="/alignment" className="transition-opacity hover:opacity-70">{t.navigation.alignment}</Link>
-            <Link to="/sustainability" className="transition-opacity hover:opacity-70">{t.navigation.sustainability}</Link>
-            <Link to="/team" className="transition-opacity hover:opacity-70">{t.navigation.team}</Link>
-            <Link to="/contact" className="transition-opacity hover:opacity-70">{t.navigation.contact}</Link>
+            {navLinks.map(([to, label]) => (
+              <Link key={to} to={to} className="transition-opacity hover:opacity-70">{label}</Link>
+            ))}
             <Link 
               to="/contact" 
               className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2.5 ml-2 sm:ml-4 transition-all rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-lg shadow-purple-500/20"
@@ -131,13 +121,9 @@ const AppContent = () => {
             transition={{ duration: 0.2 }}
           >
             <div className="flex flex-col items-center justify-center w-full h-screen min-h-screen space-y-10 text-2xl font-semibold">
-              <Link to="/models" onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{t.navigation.models}</Link>
-              <Link to="/architecture" onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{t.navigation.architecture}</Link>
-              <Link to="/experimental-layers" onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{t.navigation.experimentalLayers}</Link>
-              <Link to="/alignment" onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{t.navigation.alignment}</Link>
-              <Link to="/sustainability" onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{t.navigation.sustainability}</Link>
-              <Link to="/team" onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{t.navigation.team}</Link>
-              <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{t.navigation.contact}</Link>
+              {navLinks.map(([to, label]) => (
+                <Link key={to} to={to} onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{label}</Link>
+              ))}
               <Link 
                 to="/contact" 
                 onClick={() => setIsMenuOpen(false)}
@@ -153,6 +139,7 @@ const AppContent = () => {
 
       <div className="pt-32">
         <Routes>
+          <Route path="/capibara6" element={<Capibara6 />} />
           <Route path="/models" element={<Models />} />
           <Route path="/models/*" element={<Navigate to="/models" replace />} />
           <Route path="*" element={<NotFound />} />
@@ -191,7 +178,7 @@ const AppContent = () => {
                       transition={{ delay: 0.5 }}
                     >
                       <Link
-                        to="/models"
+                        to="/capibara6"
                         className="px-8 py-4 text-center text-lg transition-all rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-lg shadow-purple-500/20"
                       >
                         {t.home.exploreModels}
@@ -261,7 +248,7 @@ const AppContent = () => {
                     </div>
                   </motion.div>
 
-                  {/* Models Preview */}
+                  {/* Products */}
                   <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -269,41 +256,25 @@ const AppContent = () => {
                     className="mt-32"
                   >
                     <h2 className="mb-8 text-3xl font-light text-center md:text-5xl">
-                      {t.home.ourModels}
+                      {t.home.products.title}
                     </h2>
                     <p className="max-w-3xl mx-auto mb-16 text-lg text-center text-gray-300">
-                      {t.home.modelsPreview}
+                      {t.home.products.subtitle}
                     </p>
-                    <div className="flex justify-center gap-4">
-                      <div className="relative group w-[25%]">
-                        <img
-                          src={multimodal}
-                          alt="CapibaraMultimodal AI Visualization"
-                          className="w-full rounded-2xl shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_8px_30px_rgba(139,92,246,0.5)] transition-all duration-300 hover:scale-105"
-                        />
-                      </div>
-                      <div className="relative group w-[25%]">
-                        <img
-                          src={safe}
-                          alt="CapibaraSafe AI Visualization"
-                          className="w-full rounded-2xl shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_8px_30px_rgba(139,92,246,0.5)] transition-all duration-300 hover:scale-105"
-                        />
-                      </div>
-                      <div className="relative group w-[25%]">
-                        <img
-                          src={embedded}
-                          alt="CapibaraEmbedded AI Visualization"
-                          className="w-full rounded-2xl shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_8px_30px_rgba(139,92,246,0.5)] transition-all duration-300 hover:scale-105"
-                        />
-                      </div>
-                    </div>
-                    <div className="flex justify-center mt-12">
-                      <Link
-                        to="/models"
-                        className="px-8 py-4 text-lg transition-all border-2 border-purple-600 rounded-lg hover:bg-purple-900/30 hover:scale-105"
-                      >
-                        {t.home.viewAllModels}
-                      </Link>
+                    <div className="grid gap-8 md:grid-cols-2">
+                      {t.home.products.items.map((product: any) => (
+                        <Link
+                          key={product.name}
+                          to={product.link}
+                          className="flex flex-col p-8 transition-all border rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/50 hover:scale-[1.02]"
+                        >
+                          <span className="self-start mb-4 px-3 py-1 text-xs rounded-full border border-purple-400/40 bg-purple-900/40 text-purple-200">{product.badge}</span>
+                          <h3 className="mb-2 text-3xl font-light">{product.name}</h3>
+                          <p className="mb-4 text-lg text-purple-200">{product.tagline}</p>
+                          <p className="mb-6 text-gray-300">{product.description}</p>
+                          <span className="mt-auto text-sm font-medium text-purple-300">→ {product.cta}</span>
+                        </Link>
+                      ))}
                     </div>
                   </motion.div>
                 </div>
