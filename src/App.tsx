@@ -292,19 +292,37 @@ const AppContent = () => {
                       {t.home.portfolio.subtitle}
                     </p>
                     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                      {t.home.portfolio.items.map((project: any) => (
-                        <div
-                          key={project.name}
-                          className="flex flex-col p-8 transition-all border rounded-2xl bg-gradient-to-br from-purple-900/20 to-purple-800/5 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/40"
-                        >
-                          <div className="flex flex-wrap gap-2 mb-4">
-                            <span className="px-3 py-1 text-xs rounded-full border border-purple-400/40 bg-purple-900/40 text-purple-200">{project.area}</span>
-                            <span className="px-3 py-1 text-xs rounded-full border border-gray-500/40 text-gray-300">{project.status}</span>
+                      {t.home.portfolio.items.map((project: any) => {
+                        const cardClass = "flex flex-col p-8 transition-all border rounded-2xl bg-gradient-to-br from-purple-900/20 to-purple-800/5 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/40";
+                        const content = (
+                          <>
+                            <div className="flex flex-wrap gap-2 mb-4">
+                              <span className="px-3 py-1 text-xs rounded-full border border-purple-400/40 bg-purple-900/40 text-purple-200">{project.area}</span>
+                              <span className="px-3 py-1 text-xs rounded-full border border-gray-500/40 text-gray-300">{project.status}</span>
+                            </div>
+                            <h3 className="mb-3 text-2xl font-light">{project.name}</h3>
+                            <p className="mb-6 text-gray-300">{project.description}</p>
+                            {project.link && (
+                              <span className="mt-auto text-sm font-medium text-purple-300">→ {project.cta}</span>
+                            )}
+                          </>
+                        );
+                        return project.link ? (
+                          <a
+                            key={project.name}
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`${cardClass} hover:scale-[1.02]`}
+                          >
+                            {content}
+                          </a>
+                        ) : (
+                          <div key={project.name} className={cardClass}>
+                            {content}
                           </div>
-                          <h3 className="mb-3 text-2xl font-light">{project.name}</h3>
-                          <p className="text-gray-300">{project.description}</p>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </motion.div>
                 </div>
