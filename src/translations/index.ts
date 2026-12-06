@@ -86,6 +86,48 @@ export const translations = {
             link: "/models"
           }
         ]
+      },
+      portfolio: {
+        title: "Projects in development",
+        subtitle: "R&D lines we are building today, from language models to operating systems, aerospace and industry.",
+        items: [
+          {
+            name: "Capibara Slim",
+            area: "AI · Foundation model",
+            status: "In development",
+            description: "The production branch of CapibaraGPT v3: a lean JAX/Flax stack optimised for TPU v5 training, with GPU and CPU fallbacks, Think-Anywhere reasoning, INT8/INT4 quantisation, built-in RAG and input/output safety filters."
+          },
+          {
+            name: "CUNCA-Hybrid",
+            area: "AI · Galician language",
+            status: "In development",
+            description: "A hybrid Mamba-Transformer language model specialised in Galician and low-resource Romance languages. QLoRA fine-tuning, a 12-task benchmark in Galician, Portuguese and Spanish, and sector demos for public administration, Industry 4.0 and digital health."
+          },
+          {
+            name: "Regolith",
+            area: "Aerospace · Simulation",
+            status: "In development",
+            description: "An orbital mechanics simulator written in Ada 2022 with real-time 3D visualisation and a browser-based mission control dashboard: real satellites from NORAD data, SGP4 propagation and a spacecraft with dual propulsion and avionics."
+          },
+          {
+            name: "Anachroni OS",
+            area: "Systems · Security",
+            status: "Early development",
+            description: "A high-security Linux distribution built on declarative NixOS and Hyprland, free software only, with an embedded local AI and no telemetry. The assistant acts through verifiable capabilities and asks for human approval before every action with side effects."
+          },
+          {
+            name: "Capibara SCMLight",
+            area: "Industry · Winemaking",
+            status: "Pilot",
+            description: "A local-first cognitive infrastructure that governs AI use in production environments. Its first application, SCMLight Pro, monitors wineries in real time (temperature, pH, density, CO₂) with self-retraining models and on-premise deployment."
+          },
+          {
+            name: "AI-driven Jet Engine Design",
+            area: "Aerospace · Engineering",
+            status: "Proof of concept",
+            description: "Computational design of laser-sintered superalloy components and engines for private aviation. Uncertainty-aware AI surrogates replace hours of simulation with milliseconds of inference, while a high-fidelity solver always certifies the final design."
+          }
+        ]
       }
     },
     models: {
@@ -315,6 +357,48 @@ export const translations = {
             description: "Modelos compactos con razonamiento Think-Anywhere, entrenamiento e inferencia pensados para CPU y un corpus multilingüe curado de ~1.100 millones de tokens en gallego, español, portugués e inglés.",
             cta: "Explora CapibaraGPT",
             link: "/models"
+          }
+        ]
+      },
+      portfolio: {
+        title: "Proyectos en desarrollo",
+        subtitle: "Líneas de I+D que estamos construyendo hoy: de modelos de lenguaje a sistemas operativos, aeroespacial e industria.",
+        items: [
+          {
+            name: "Capibara Slim",
+            area: "IA · Modelo fundacional",
+            status: "En desarrollo",
+            description: "La rama de producción de CapibaraGPT v3: una plataforma JAX/Flax ligera optimizada para entrenar en TPU v5, con alternativas en GPU y CPU, razonamiento Think-Anywhere, cuantización INT8/INT4, RAG integrado y filtros de seguridad de entrada y salida."
+          },
+          {
+            name: "CUNCA-Hybrid",
+            area: "IA · Lengua gallega",
+            status: "En desarrollo",
+            description: "Modelo de lenguaje híbrido Mamba-Transformer especializado en gallego y lenguas romances con pocos recursos. Ajuste fino con QLoRA, un benchmark de 12 tareas en gallego, portugués y español, y demos sectoriales para administración pública, Industria 4.0 y salud digital."
+          },
+          {
+            name: "Regolith",
+            area: "Aeroespacial · Simulación",
+            status: "En desarrollo",
+            description: "Simulador de mecánica orbital escrito en Ada 2022 con visualización 3D en tiempo real y un panel de control de misión en el navegador: satélites reales con datos de NORAD, propagación SGP4 y una nave con propulsión dual y aviónica."
+          },
+          {
+            name: "Anachroni OS",
+            area: "Sistemas · Seguridad",
+            status: "Desarrollo temprano",
+            description: "Distribución Linux de alta seguridad sobre NixOS declarativo y Hyprland, solo con software libre, con IA local integrada y sin telemetría. El asistente actúa mediante capacidades verificables y pide aprobación humana antes de cada acción con efectos."
+          },
+          {
+            name: "Capibara SCMLight",
+            area: "Industria · Enología",
+            status: "Piloto",
+            description: "Infraestructura cognitiva local-first que gobierna el uso de la IA en entornos productivos. Su primera aplicación, SCMLight Pro, monitoriza bodegas en tiempo real (temperatura, pH, densidad, CO₂) con modelos que se reentrenan solos y despliegue on-premise."
+          },
+          {
+            name: "AI-driven Jet Engine Design",
+            area: "Aeroespacial · Ingeniería",
+            status: "Prueba de concepto",
+            description: "Diseño computacional de componentes y motores de aviación privada fabricados por sinterizado láser en superaleaciones. Modelos sustitutos de IA conscientes de su incertidumbre cambian horas de simulación por milisegundos, y un solver de alta fidelidad certifica siempre el diseño final."
           }
         ]
       }
