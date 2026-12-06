@@ -357,14 +357,14 @@ const AppContent = () => {
             </a>
             <div className="flex items-center gap-3">
               <a 
-                href="https://github.com/anachroni-co/capibara" 
+                href="https://github.com/anachroni-co/capibaraGPT_v3" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-white"
               >
                 <img 
-                  src="https://img.shields.io/github/stars/anachroni-co/capibara?style=social" 
-                  alt="GitHub"
+                  src="https://img.shields.io/github/stars/anachroni-co/capibaraGPT_v3?style=social" 
+                  alt="CapibaraGPT on GitHub"
                   className="h-5"
                 />
               </a>
