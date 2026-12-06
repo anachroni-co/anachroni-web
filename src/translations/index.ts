@@ -120,7 +120,7 @@ export const translations = {
           {
             name: "Capibara SCMLight",
             area: "Industry · Winemaking",
-            status: "Pilot",
+            status: "In development",
             description: "A local-first cognitive infrastructure that governs AI use in production environments. Its first application, SCMLight Pro, monitors wineries in real time (temperature, pH, density, CO₂) with self-retraining models and on-premise deployment."
           },
           {
@@ -395,7 +395,7 @@ export const translations = {
           {
             name: "Capibara SCMLight",
             area: "Industria · Enología",
-            status: "Piloto",
+            status: "En desarrollo",
             description: "Infraestructura cognitiva local-first que gobierna el uso de la IA en entornos productivos. Su primera aplicación, SCMLight Pro, monitoriza bodegas en tiempo real (temperatura, pH, densidad, CO₂) con modelos que se reentrenan solos y despliegue on-premise."
           },
           {
