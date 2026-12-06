@@ -101,6 +101,8 @@ export const translations = {
             name: "CUNCA-Hybrid",
             area: "AI · Galician language",
             status: "In development",
+            link: "https://github.com/anachroni-co/cunca",
+            cta: "View on GitHub",
             description: "A hybrid Mamba-Transformer language model specialised in Galician and low-resource Romance languages. QLoRA fine-tuning, a 12-task benchmark in Galician, Portuguese and Spanish, and sector demos for public administration, Industry 4.0 and digital health."
           },
           {
@@ -374,6 +376,8 @@ export const translations = {
             name: "CUNCA-Hybrid",
             area: "IA · Lengua gallega",
             status: "En desarrollo",
+            link: "https://github.com/anachroni-co/cunca",
+            cta: "Ver en GitHub",
             description: "Modelo de lenguaje híbrido Mamba-Transformer especializado en gallego y lenguas romances con pocos recursos. Ajuste fino con QLoRA, un benchmark de 12 tareas en gallego, portugués y español, y demos sectoriales para administración pública, Industria 4.0 y salud digital."
           },
           {
