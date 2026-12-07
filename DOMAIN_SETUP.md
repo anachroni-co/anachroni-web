@@ -32,9 +32,21 @@ CNAME  www   anachroni-co.github.io
 
 ## 🔧 GitHub Configuration Steps
 
+### Step 0: Publish with GitHub Actions
+
+The site is built and published by `.github/workflows/deploy-pages.yml` on every
+push to `main` (or manually: Actions → "Deploy a GitHub Pages" → Run workflow).
+
+1. Actions must be enabled for the `anachroni-co` organization (Organization
+   settings → Actions → General, and a valid billing setup). Otherwise every run
+   ends in `startup_failure` and nothing is published.
+2. In https://github.com/anachroni-co/anachroni-web/settings/pages, set
+   **Build and deployment → Source** to **GitHub Actions** (not "Deploy from a
+   branch"). The `gh-pages` branch was the manual fallback and is no longer used.
+
 ### Step 1: Configure Custom Domain in GitHub
 
-1. Go to: https://github.com/anachroni-co/anachroni/settings/pages
+1. Go to: https://github.com/anachroni-co/anachroni-web/settings/pages
 2. Under **"Custom domain"**:
    - Enter: `anachroni.co`
    - Click **Save**
@@ -180,4 +192,4 @@ Now          → Push CNAME file (✅ Done)
 - GitHub Pages Docs: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site
 - DNS Check Tool: https://dnschecker.org/
 - SSL Test: https://www.ssllabs.com/ssltest/
-- Repository Settings: https://github.com/anachroni-co/anachroni/settings/pages
+- Repository Settings: https://github.com/anachroni-co/anachroni-web/settings/pages

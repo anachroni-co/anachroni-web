@@ -1,4 +1,6 @@
 name: Deploy a GitHub Pages
+# Único despliegue de anachroni.co: compila main y lo publica en GitHub Pages.
+# Requiere Settings → Pages → Source = "GitHub Actions" (ver DOMAIN_SETUP.md).
 
 on:
   push:
