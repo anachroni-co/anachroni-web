@@ -5,6 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import emailjs from '@emailjs/browser';
+import Icon from '../components/Icon';
 
 interface FormData {
   name: string;
@@ -152,7 +153,7 @@ const Contact = () => {
               <ul className="mb-10 space-y-4">
                 {t.whoPoints.map(point => (
                   <li key={point} className="flex items-start gap-3">
-                    <span className="mt-1 text-purple-300" aria-hidden="true">✓</span>
+                    <Icon name="✓" size="sm" className="mt-0.5" />
                     <p className="text-gray-200">{point}</p>
                   </li>
                 ))}

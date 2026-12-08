@@ -18,6 +18,7 @@ import SchemaMarkup from './components/SchemaMarkup';
 import { LanguageProvider, useLanguage, stripLocale, EN_PREFIX } from './contexts/LanguageContext';
 import { translations } from './translations';
 import NotFound from './pages/NotFound';
+import Icon from './components/Icon';
 
 // Inicializar EmailJS con la Public Key
 emailjs.init('zJ7nDvt98s4zz0HYu');
@@ -112,7 +113,7 @@ const AppContent = () => {
                           transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
                           className="p-8 transition-all border rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/40 hover:scale-105"
                         >
-                          <div className="mb-4 text-4xl">{service.icon}</div>
+                          <Icon name={service.icon} size="lg" className="mb-5" />
                           <h3 className="mb-4 text-xl font-light">{service.title}</h3>
                           <p className="text-gray-300">{service.description}</p>
                         </motion.div>
@@ -139,7 +140,7 @@ const AppContent = () => {
                           transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
                           className="flex gap-6 p-8 transition-all border rounded-2xl bg-gradient-to-br from-purple-900/20 to-purple-800/5 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/40"
                         >
-                          <div className="text-5xl flex-shrink-0">{item.icon}</div>
+                          <Icon name={item.icon} size="lg" />
                           <div>
                             <h3 className="mb-3 text-2xl font-light">{item.title}</h3>
                             <p className="text-lg text-gray-300">{item.description}</p>
@@ -262,7 +263,7 @@ const AppContent = () => {
       {/* Navigation */}
       <nav className="fixed top-0 z-50 w-full border-b bg-black/50 backdrop-blur-sm border-purple-500/20">
         <div className="flex items-center justify-between w-full pl-0 pr-4 mx-auto max-w-7xl sm:pr-8 md:pr-12">
-          <Link to="/" className="flex items-center justify-start h-10 sm:h-12 pl-0 pr-8 sm:pr-20 pt-2 sm:pt-6 relative z-[60]">
+          <Link to="/" className="flex items-center justify-start h-10 sm:h-12 pl-0 pr-6 2xl:pr-20 pt-2 sm:pt-6 relative z-[60]">
             <img 
               src="/logoAnachroni.png" 
               alt="Anachroni" 
@@ -272,7 +273,7 @@ const AppContent = () => {
           </Link>
           
           {/* Desktop Menu */}
-          <div className="items-center justify-end flex-1 hidden py-3 space-x-4 text-sm font-light sm:space-x-6 sm:text-base md:flex sm:py-4">
+          <div className="items-center justify-end flex-1 hidden py-4 space-x-4 text-sm font-light whitespace-nowrap 2xl:space-x-6 2xl:text-base xl:flex">
             {navLinks.map(([to, label]) => (
               <Link key={to} to={to} className="transition-opacity hover:opacity-70">{label}</Link>
             ))}
@@ -287,7 +288,7 @@ const AppContent = () => {
             </RouterLink>
             <Link 
               to="/contact" 
-              className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2.5 ml-2 sm:ml-4 transition-all rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-lg shadow-purple-500/20"
+              className="flex items-center gap-2 px-4 2xl:px-6 py-2.5 ml-2 2xl:ml-4 transition-all rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-lg shadow-purple-500/20"
             >
               <span className="font-medium whitespace-nowrap">{t.navigation.requestDemo}</span>
             </Link>
@@ -295,7 +296,7 @@ const AppContent = () => {
 
           {/* Mobile Menu Button */}
           <button 
-            className="ml-auto mr-2 text-white md:hidden"
+            className="ml-auto mr-2 text-white xl:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <svg 
@@ -317,7 +318,7 @@ const AppContent = () => {
 
           {/* Mobile Menu */}
           <motion.div 
-            className={`fixed inset-0 w-full h-screen min-h-screen z-40 md:hidden ${isMenuOpen ? 'flex' : 'hidden'} bg-white text-gray-900 flex items-center justify-center`}
+            className={`fixed inset-0 w-full h-screen min-h-screen z-40 xl:hidden ${isMenuOpen ? 'flex' : 'hidden'} bg-white text-gray-900 flex items-center justify-center`}
             style={{ backgroundColor: '#fff' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: isMenuOpen ? 1 : 0 }}

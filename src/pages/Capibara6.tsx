@@ -3,6 +3,7 @@ import { Link } from '../components/LocalizedLink';
 import { useLanguage } from '../contexts/LanguageContext';
 import SEO from '../components/SEO';
 import { card, fadeUp, statusNote } from '../components/ui';
+import Icon from '../components/Icon';
 
 const content = {
   en: {
@@ -188,7 +189,7 @@ const Capibara6 = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {c.pillars.map(([icon, title, desc], i) => (
                 <motion.div key={title} {...fadeUp(i * 0.04)} className={card}>
-                  <div className="mb-3 text-3xl">{icon}</div>
+                  <Icon name={icon} className="mb-4" />
                   <h3 className="mb-3 text-xl font-light">{title}</h3>
                   <p className="text-gray-300">{desc}</p>
                 </motion.div>
@@ -213,7 +214,7 @@ const Capibara6 = () => {
             <div className="grid gap-6 md:grid-cols-3">
               {c.deploy.map(([icon, title, desc]) => (
                 <div key={title} className={card}>
-                  <div className="mb-3 text-3xl">{icon}</div>
+                  <Icon name={icon} className="mb-4" />
                   <h3 className="mb-2 text-xl font-light">{title}</h3>
                   <p className="text-gray-300">{desc}</p>
                 </div>
@@ -226,7 +227,7 @@ const Capibara6 = () => {
             <ul className="grid gap-4 md:grid-cols-2">
               {c.security.map(item => (
                 <li key={item} className={`${card} flex items-center gap-3`}>
-                  <span className="text-green-400">✓</span>
+                  <Icon name="✓" size="sm" />
                   <span className="text-gray-200">{item}</span>
                 </li>
               ))}

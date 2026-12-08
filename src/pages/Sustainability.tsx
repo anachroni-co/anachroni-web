@@ -3,6 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import { card, fadeUp, statusNote } from '../components/ui';
+import Icon from '../components/Icon';
 
 const content = {
   en: {
@@ -84,7 +85,7 @@ const Sustainability = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {c.practices.map(([icon, title, desc], i) => (
                 <motion.div key={title} {...fadeUp(i * 0.04)} className={card}>
-                  <div className="mb-3 text-3xl">{icon}</div>
+                  <Icon name={icon} className="mb-4" />
                   <h3 className="mb-2 text-xl font-light">{title}</h3>
                   <p className="text-gray-300">{desc}</p>
                 </motion.div>

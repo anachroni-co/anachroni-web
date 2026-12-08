@@ -3,6 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import { card, fadeUp, statusNote } from '../components/ui';
+import Icon from '../components/Icon';
 
 const content = {
   en: {
@@ -151,7 +152,7 @@ const Architecture = () => {
             <div className="grid gap-6 md:grid-cols-3">
               {c.backends.map(([icon, name, desc]) => (
                 <div key={name} className={card}>
-                  <div className="mb-3 text-3xl">{icon}</div>
+                  <Icon name={icon} className="mb-4" />
                   <h3 className="mb-2 text-xl font-light">{name}</h3>
                   <p className="text-gray-300">{desc}</p>
                 </div>
