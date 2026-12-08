@@ -11,6 +11,7 @@ const content = {
     tagline: 'AI agents that do real work for your business',
     subtitle: 'One chat that sends emails, books meetings, updates your CRM, issues invoices, replies on WhatsApp and builds reports — with every answer backed by what actually happened, never by what the model imagines.',
     status: 'Closed beta with testers',
+    ctaWebsite: 'Visit capibara6.com',
     cta: 'Request beta access',
     ctaSecondary: 'See the open-source model',
     stats: [
@@ -62,6 +63,7 @@ const content = {
     tagline: 'Agentes de IA que hacen trabajo real para tu empresa',
     subtitle: 'Un solo chat que envía correos, agenda reuniones, actualiza tu CRM, emite facturas, responde por WhatsApp y prepara informes, y donde cada respuesta se basa en lo que de verdad ha pasado, nunca en lo que imagina el modelo.',
     status: 'Beta cerrada con testers',
+    ctaWebsite: 'Visitar capibara6.com',
     cta: 'Solicitar acceso a la beta',
     ctaSecondary: 'Ver el modelo open source',
     stats: [
@@ -129,7 +131,10 @@ const Capibara6 = () => {
             <p className="mb-6 text-2xl font-light text-purple-200 md:text-3xl">{c.tagline}</p>
             <p className="mb-10 max-w-4xl text-xl leading-relaxed text-gray-300">{c.subtitle}</p>
             <div className="flex flex-col gap-4 sm:flex-row">
-              <Link to="/contact" className="px-6 py-3 text-center rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition-all">
+              <a href="https://capibara6.com" target="_blank" rel="noopener noreferrer" className="px-6 py-3 text-center rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition-all">
+                {c.ctaWebsite} ↗
+              </a>
+              <Link to="/contact" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
                 {c.cta}
               </Link>
               <Link to="/models" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
