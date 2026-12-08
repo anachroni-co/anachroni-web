@@ -38,8 +38,9 @@ const content = {
       ['Next: MareNostrum 5', 'Training on the EuroHPC supercomputer is being prepared; the pending steps are tracked in BACKLOG.md.']
     ],
     presetsTitle: 'Model sizes',
-    presetsIntro: 'Slim presets trained on Google Axion ARM64 (c4a-standard-32, 32 vCPU) with the JAX CPU backend — no GPU or TPU required. TPU v5e/v6e launchers are also available.',
-    presetHeaders: ['Preset', 'Parameters', 'Hidden size', 'Layers', 'Heads', 'Context', 'Axion tok/s', '5k steps'],
+    presetsIntro: 'Presets of the native hybrid backbone, trained on Google Axion ARM64 (c4a-standard-32, 32 vCPU) with the JAX CPU backend — no GPU or TPU required. Parameters measured by initialising each model, with a 32k BPE tokenizer and with the byte-level vocabulary (512). TPU v5e/v6e launchers are also available.',
+    presetHeaders: ['Preset', 'Parameters (BPE 32k)', 'Parameters (bytes)', 'Hidden size', 'Layers', 'Heads', 'Context'],
+    presetsNote: 'Axion throughput is being re-measured for the native hybrid backbone; the figures published for the previous Slim model no longer apply.',
     cpuTitle: 'Runs anywhere',
     cpuIntro: 'A pure-NumPy transformer backbone trains and runs on any CPU, and its weights export straight to GGUF for llama.cpp. auto_backbone() picks the best available option: a GGUF file in models/, then Hugging Face, then NumPy.',
     numpyStats: [
@@ -93,8 +94,9 @@ const content = {
       ['Próximo paso: MareNostrum 5', 'Se está preparando el entrenamiento en el superordenador de EuroHPC; los pasos pendientes están en BACKLOG.md.']
     ],
     presetsTitle: 'Tamaños de modelo',
-    presetsIntro: 'Configuraciones Slim entrenadas en Google Axion ARM64 (c4a-standard-32, 32 vCPU) con el backend de JAX para CPU, sin GPU ni TPU. También hay lanzadores para TPU v5e/v6e.',
-    presetHeaders: ['Preset', 'Parámetros', 'Dim. oculta', 'Capas', 'Cabezas', 'Contexto', 'tok/s Axion', '5k pasos'],
+    presetsIntro: 'Configuraciones del backbone híbrido nativo, entrenadas en Google Axion ARM64 (c4a-standard-32, 32 vCPU) con el backend de JAX para CPU, sin GPU ni TPU. Parámetros medidos inicializando cada modelo, con un tokenizador BPE de 32k y con el vocabulario de bytes (512). También hay lanzadores para TPU v5e/v6e.',
+    presetHeaders: ['Preset', 'Parámetros (BPE 32k)', 'Parámetros (bytes)', 'Dim. oculta', 'Capas', 'Cabezas', 'Contexto'],
+    presetsNote: 'El rendimiento en Axion se está volviendo a medir para el backbone híbrido nativo; las cifras publicadas para el modelo Slim anterior ya no se aplican.',
     cpuTitle: 'Funciona en cualquier sitio',
     cpuIntro: 'Un backbone transformer en NumPy puro se entrena y ejecuta en cualquier CPU, y sus pesos se exportan directamente a GGUF para llama.cpp. auto_backbone() elige la mejor opción disponible: un GGUF en models/, después Hugging Face y por último NumPy.',
     numpyStats: [
@@ -121,11 +123,15 @@ const content = {
   }
 };
 
+// Backbone híbrido nativo (scripts/launch_axion_training.py, PRESETS).
+// Parámetros contados con jax.eval_shape sobre SlimFlaxModel + HybridModelConfig
+// (capibaraGPT_v3 @ bc1bf9f), con vocabulario BPE de 32k y de bytes (512).
 const presets = [
-  ['smoke', '~4M', '256', '4', '4', '256', '~25,000', '~1 min'],
-  ['small', '~34M', '512', '8', '8', '512', '~3,400', '~6 h'],
-  ['medium', '~114M', '768', '12', '12', '1024', '~800', '~27 h'],
-  ['full', '~202M', '1024', '12', '16', '2048', '~200', '~4 d']
+  ['smoke', '19.5M', '3.4M', '256', '4', '4', '256'],
+  ['small', '56.7M', '24.4M', '512', '8', '8', '512'],
+  ['medium', '128.9M', '80.5M', '768', '12', '12', '1024'],
+  ['full', '206.4M', '141.9M', '1024', '12', '16', '2048'],
+  ['large', '520.7M', '440.1M', '1280', '24', '20', '1024']
 ];
 
 const ggufModels = [
@@ -226,6 +232,7 @@ const Models = () => {
             <div className={card}>
               <Table headers={c.presetHeaders} rows={presets} />
             </div>
+            <p className="mt-4 text-sm text-gray-400">{c.presetsNote}</p>
           </motion.section>
 
           <motion.section {...fadeUp()} className="mt-24">
