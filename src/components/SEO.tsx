@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 
 interface SEOProps {
   title: string;
@@ -18,16 +19,20 @@ const SEO: React.FC<SEOProps> = ({
   keywords,
   lang = 'en',
   image = 'https://anachroni.co/LogoGuayT.png',
-  url = 'https://anachroni.co',
+  url,
   type = 'website',
   noindex = false
 }) => {
+  const { pathname } = useLocation();
+  // GitHub Pages sirve cada ruta desde <ruta>/index.html: la URL canónica lleva barra final.
+  const pageUrl = url ?? `https://anachroni.co${pathname === '/' ? '/' : pathname.replace(/\/?$/, '/')}`;
   const siteTitle = 'Anachroni';
   const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
 
   return (
     <Helmet
       htmlAttributes={{ lang }}
+      link={[{ rel: 'canonical', href: pageUrl }]}
       title={fullTitle}
       meta={[
         {
@@ -61,7 +66,7 @@ const SEO: React.FC<SEOProps> = ({
         },
         {
           property: 'og:url',
-          content: url,
+          content: pageUrl,
         },
         {
           property: 'og:image',

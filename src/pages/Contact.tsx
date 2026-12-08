@@ -123,7 +123,7 @@ const Contact = () => {
     <>
       <SEO
         title={t.title}
-        description={t.subtitle}
+        description={t.seoDescription}
         keywords={[
           'Capibara6', 'AI agents', 'agentes de IA', 'demo',
           'automation', 'CRM', 'WhatsApp', 'on-premise AI'
