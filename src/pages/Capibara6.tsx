@@ -13,7 +13,6 @@ const content = {
     status: 'Closed beta with testers',
     ctaWebsite: 'Visit capibara6.com',
     cta: 'Request a demo',
-    ctaSecondary: 'See the open-source model',
     stats: [
       ['94', 'function-calling tools'],
       ['30+', 'integrations'],
@@ -70,7 +69,6 @@ const content = {
     status: 'Beta cerrada con testers',
     ctaWebsite: 'Visitar capibara6.com',
     cta: 'Solicitar demo',
-    ctaSecondary: 'Ver el modelo open source',
     stats: [
       ['94', 'herramientas que puede usar'],
       ['30+', 'integraciones'],
@@ -146,9 +144,6 @@ const Capibara6 = () => {
               </a>
               <Link to="/contact" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
                 {c.cta}
-              </Link>
-              <Link to="/models" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
-                {c.ctaSecondary}
               </Link>
             </div>
           </motion.div>
