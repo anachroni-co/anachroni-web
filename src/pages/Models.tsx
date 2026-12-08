@@ -30,7 +30,7 @@ const content = {
     updatesIntro: 'Recent work merged into the public repository.',
     updates: [
       ['Hybrid SSM + attention backbone', 'Selective scan in sequential, associative and chunked modes, checked in CI against a reference and a streaming continuation for outputs, states and gradients.'],
-      ['A numerically sound core', 'Causal attention, masked recurrence, FP32 normalization and tied embeddings enforced and covered by regression tests; L-MTP losses computed in FP32.'],
+      ['A numerically sound core', 'Causal attention, masked recurrence, FP32 normalization and optional tied embeddings enforced and covered by regression tests; L-MTP losses computed in FP32.'],
       ['Modular submodels', 'A documented contract for plugging specialized submodels, with compatibility checks that reject mismatched modules.'],
       ['Long-context and faster inference', 'KV-cache compression for long contexts and speculative decoding.'],
       ['Tools for AI Act compliance', 'Safety guardrails and cryptographic watermarking of generated text.'],
@@ -86,7 +86,7 @@ const content = {
     updatesIntro: 'Trabajo reciente incorporado al repositorio público.',
     updates: [
       ['Backbone híbrido SSM + atención', 'Scan selectivo en modo secuencial, asociativo y por bloques, contrastado en CI con una referencia y con la continuación en streaming para salidas, estados y gradientes.'],
-      ['Un núcleo numéricamente sólido', 'Atención causal, recurrencia enmascarada, normalización en FP32 y embeddings compartidos garantizados y cubiertos por tests de regresión; pérdidas L-MTP en FP32.'],
+      ['Un núcleo numéricamente sólido', 'Atención causal, recurrencia enmascarada, normalización en FP32 y embeddings compartidos opcionales garantizados y cubiertos por tests de regresión; pérdidas L-MTP en FP32.'],
       ['Submodelos modulares', 'Un contrato documentado para conectar submodelos especializados, con comprobaciones que rechazan módulos incompatibles.'],
       ['Contexto largo e inferencia más rápida', 'Compresión de la caché KV para contextos largos y decodificación especulativa.'],
       ['Herramientas para cumplir la AI Act', 'Salvaguardas de seguridad y marca de agua criptográfica en el texto generado.'],

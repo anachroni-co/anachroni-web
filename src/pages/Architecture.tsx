@@ -18,10 +18,10 @@ const content = {
     modelTitle: 'The model: native hybrid backbone',
     modelIntro: 'The default model interleaves Transformer and Mamba blocks: by default even layers are state-space (SSM) and odd layers are attention, so long sequences stay cheap without giving up precise attention.',
     modelParts: [
-      ['Embedding', 'Token embedding shared with the output head (tied weights).'],
+      ['Embedding', 'Token embedding; weight tying with the output head is optional.'],
       ['Attention blocks', 'RMSNorm → causal attention with RoPE → SwiGLU MLP.'],
       ['Mamba blocks', 'Short convolution → selective state-space scan → SiLU gate, with masked recurrence and FP32 state.'],
-      ['Output', 'Final RMSNorm and lm_head tied to the embedding, plus L-MTP heads that predict several tokens per step.']
+      ['Output', 'Final RMSNorm and lm_head (a separate matrix in the presets), plus L-MTP heads that predict several tokens per step.']
     ],
     scanTitle: 'Selective scan',
     scanText: 'The SSM recurrence runs in sequential, associative (parallel) or chunked mode, checked against a reference implementation and a streaming continuation: CI compares outputs, states and gradients across all of them.',
@@ -74,10 +74,10 @@ const content = {
     modelTitle: 'El modelo: backbone híbrido nativo',
     modelIntro: 'El modelo por defecto intercala bloques Transformer y Mamba: por defecto las capas pares son de espacio de estados (SSM) y las impares de atención, de modo que las secuencias largas siguen siendo baratas sin renunciar a la precisión de la atención.',
     modelParts: [
-      ['Embedding', 'Embedding de tokens compartido con la cabeza de salida (pesos atados).'],
+      ['Embedding', 'Embedding de tokens; compartir pesos con la cabeza de salida es opcional.'],
       ['Bloques de atención', 'RMSNorm → atención causal con RoPE → MLP SwiGLU.'],
       ['Bloques Mamba', 'Convolución corta → scan selectivo de espacio de estados → compuerta SiLU, con recurrencia enmascarada y estado en FP32.'],
-      ['Salida', 'RMSNorm final y lm_head atada al embedding, más cabezas L-MTP que predicen varios tokens por paso.']
+      ['Salida', 'RMSNorm final y lm_head (una matriz propia en los presets), más cabezas L-MTP que predicen varios tokens por paso.']
     ],
     scanTitle: 'Scan selectivo',
     scanText: 'La recurrencia SSM se ejecuta en modo secuencial, asociativo (paralelo) o por bloques, contrastado con una implementación de referencia y con la continuación en streaming: la CI compara salidas, estados y gradientes entre todos ellos.',
