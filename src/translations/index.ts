@@ -231,7 +231,7 @@ export const translations = {
     },
     experimentalLayers: {
       title: 'Layers & Submodels',
-      subtitle: 'CapibaraGPT v3 is modular: layers and specialized submodels can be combined to build architectures for each task. This is what the repository contains today, from the core hybrid stack to early research modules.'
+      subtitle: 'CapibaraGPT v3 is modular: layers and specialized submodels can be combined to build architectures for each task. This is what the repository contains today, from the native hybrid backbone to early research modules.'
     },
     sustainability: {
       title: 'Sustainability & Efficiency',
@@ -470,7 +470,7 @@ export const translations = {
     },
     experimentalLayers: {
       title: 'Capas y submodelos',
-      subtitle: 'CapibaraGPT v3 es modular: capas y submodelos especializados se combinan para construir la arquitectura adecuada para cada tarea. Esto es lo que contiene hoy el repositorio, desde la pila híbrida principal hasta los módulos de investigación.'
+      subtitle: 'CapibaraGPT v3 es modular: capas y submodelos especializados se combinan para construir la arquitectura adecuada para cada tarea. Esto es lo que contiene hoy el repositorio, desde el backbone híbrido nativo hasta los módulos de investigación.'
     },
     sustainability: {
       title: 'Sostenibilidad y eficiencia',
