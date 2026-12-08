@@ -8,14 +8,14 @@ type Status = 'development' | 'research';
 
 const content = {
   en: {
-    layersTitle: '🧠 Layers',
+    layersTitle: 'Layers',
     layers: [
       ['Hybrid SSM + Attention stack', 'layers/ssm_hybrid_layers.py', 'Interleaves state-space (Mamba/S4) layers and self-attention throughout the depth of the model, combining linear-time long-context processing with precise attention.'],
       ['Abstract reasoning layers', 'layers/abstract_reasoning/', 'Platonic, Quineana and Game Theory layers for higher-level, abstract reasoning. Optional and disabled by default (e.g. use_platonic).'],
       ['Mixture of Rookies', 'layers/sparsity/mixture_of_rookies.py', 'A lightweight Mixture-of-Experts variant for sparse and efficient computation.'],
       ['BitNet 1.58 & affine quantizer', 'layers/sparsity/', 'Low-bit layers and quantizers that shrink memory and compute for CPU and edge deployment.']
     ],
-    submodelsTitle: '🧬 Specialized submodels',
+    submodelsTitle: 'Specialized submodels',
     submodels: [
       ['Mamba (SSM)', 'sub_models/mamba/', 'Linear-time sequence modelling for long contexts.'],
       ['Hybrid attention router', 'sub_models/hybrid/', 'Routes each input between Mamba and Transformer paths.'],
@@ -26,7 +26,7 @@ const content = {
       ['CSA expert', 'sub_models/csa_expert.py', 'Counterfactual scenario analysis, integrated with the expert router.'],
       ['CapibaraByte', 'sub_models/capibaras/', 'Byte-level model variant optimized for TPU.']
     ],
-    researchTitle: '🔬 Research modules',
+    researchTitle: 'Research modules',
     researchIntro: 'Early-stage modules with incomplete implementations or unstable APIs. They are not meant for production use.',
     research: [
       ['Dual-process thinking', 'development', 'Fast intuitive and slow deliberate reasoning paths (System 1 / System 2).'],
@@ -41,14 +41,14 @@ const content = {
     note: 'Every component listed here exists in the public CapibaraGPT v3 repository, with its path shown. Their maturity varies: the core path is built around the hybrid stack, while research modules may change or be removed. See BACKLOG.md for pending work.'
   },
   es: {
-    layersTitle: '🧠 Capas',
+    layersTitle: 'Capas',
     layers: [
       ['Pila híbrida SSM + atención', 'layers/ssm_hybrid_layers.py', 'Intercala capas de espacio de estados (Mamba/S4) y de autoatención a lo largo de todo el modelo, combinando el procesamiento de contexto largo en tiempo lineal con la precisión de la atención.'],
       ['Capas de razonamiento abstracto', 'layers/abstract_reasoning/', 'Capas Platonic, Quineana y de Teoría de Juegos para razonamiento abstracto de alto nivel. Opcionales y desactivadas por defecto (p. ej. use_platonic).'],
       ['Mixture of Rookies', 'layers/sparsity/mixture_of_rookies.py', 'Una variante ligera de Mixture-of-Experts para cómputo disperso y eficiente.'],
       ['BitNet 1.58 y cuantizador afín', 'layers/sparsity/', 'Capas de pocos bits y cuantizadores que reducen memoria y cómputo para CPU y dispositivos edge.']
     ],
-    submodelsTitle: '🧬 Submodelos especializados',
+    submodelsTitle: 'Submodelos especializados',
     submodels: [
       ['Mamba (SSM)', 'sub_models/mamba/', 'Modelado de secuencias en tiempo lineal para contextos largos.'],
       ['Router de atención híbrida', 'sub_models/hybrid/', 'Decide para cada entrada entre el camino Mamba y el Transformer.'],
@@ -59,7 +59,7 @@ const content = {
       ['Experto CSA', 'sub_models/csa_expert.py', 'Análisis de escenarios contrafactuales, integrado con el router de expertos.'],
       ['CapibaraByte', 'sub_models/capibaras/', 'Variante del modelo a nivel de bytes optimizada para TPU.']
     ],
-    researchTitle: '🔬 Módulos de investigación',
+    researchTitle: 'Módulos de investigación',
     researchIntro: 'Módulos en fase temprana, con implementaciones incompletas o APIs inestables. No están pensados para producción.',
     research: [
       ['Pensamiento dual', 'development', 'Caminos de razonamiento rápido e intuitivo y lento y deliberado (Sistema 1 / Sistema 2).'],

@@ -3,6 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import { card, fadeUp, statusNote } from '../components/ui';
+import Icon from '../components/Icon';
 
 const content = {
   en: {
@@ -72,7 +73,7 @@ const Alignment = () => {
             <div className="grid gap-6 md:grid-cols-2">
               {c.methods.map(([icon, title, where, desc], i) => (
                 <motion.div key={title} {...fadeUp(i * 0.04)} className={card}>
-                  <div className="mb-3 text-3xl">{icon}</div>
+                  <Icon name={icon} className="mb-4" />
                   <h3 className="mb-1 text-xl font-light">{title}</h3>
                   <code className="block mb-3 text-sm text-purple-300">{where}</code>
                   <p className="text-gray-300">{desc}</p>
@@ -86,7 +87,7 @@ const Alignment = () => {
             <ul className="grid gap-4 md:grid-cols-2">
               {c.principles.map(p => (
                 <li key={p} className={`${card} flex items-center gap-3`}>
-                  <span className="text-purple-400">✦</span>
+                  <Icon name="✨" size="sm" />
                   <span className="text-gray-200">{p}</span>
                 </li>
               ))}

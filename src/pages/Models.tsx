@@ -4,6 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import { card, fadeUp, statusNote } from '../components/ui';
+import Icon from '../components/Icon';
 
 const REPO_URL = 'https://github.com/anachroni-co/capibaraGPT_v3';
 
@@ -169,7 +170,7 @@ const Models = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {c.capabilities.map((item, i) => (
                 <motion.div key={item.title} {...fadeUp(i * 0.05)} className={card}>
-                  <div className="mb-3 text-3xl">{item.icon}</div>
+                  <Icon name={item.icon} className="mb-4" />
                   <h3 className="mb-3 text-xl font-light">{item.title}</h3>
                   <p className="text-gray-300">{item.description}</p>
                 </motion.div>
