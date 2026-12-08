@@ -134,7 +134,7 @@ export const translations = {
     },
     models: {
       title: 'CapibaraGPT v3',
-      subtitle: 'Our open-source model stack for research and real-world use: compact language models that reason where it matters, run on ordinary CPUs and keep improving from their own interactions.'
+      subtitle: 'Our open-source foundation model: compact language models that reason exactly where it matters, search only when they need to, run on ordinary CPUs and turn their own use into training data.'
     },
     architecture: {
       title: 'Architecture',
@@ -364,7 +364,7 @@ export const translations = {
     },
     models: {
       title: 'CapibaraGPT v3',
-      subtitle: 'Nuestra plataforma de modelos open source para investigación y uso real: modelos de lenguaje compactos que razonan donde importa, funcionan en CPUs normales y siguen mejorando a partir de sus propias interacciones.'
+      subtitle: 'Nuestro modelo fundacional open source: modelos de lenguaje compactos que razonan justo donde hace falta, buscan solo cuando lo necesitan, funcionan en CPUs normales y convierten su propio uso en datos de entrenamiento.'
     },
     architecture: {
       title: 'Arquitectura',
