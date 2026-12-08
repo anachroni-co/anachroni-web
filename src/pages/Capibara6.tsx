@@ -15,7 +15,8 @@ const content = {
     subtitle: 'One chat that sends emails, schedules meetings, updates your CRM, issues invoices, answers customers on WhatsApp and builds reports. Every answer is backed by real tool results, never by what the model imagines.',
     status: 'Closed beta with testers',
     ctaWebsite: 'Visit capibara6.com',
-    cta: 'Request a demo',
+    cta: 'Request beta access',
+    ctaDocs: 'View documentation',
     stats: [
       ['94', 'function-calling tools'],
       ['30+', 'integrations'],
@@ -73,7 +74,8 @@ const content = {
     subtitle: 'Un solo chat que envía correos, agenda reuniones, actualiza tu CRM, emite facturas con VeriFactu, atiende a tus clientes por WhatsApp y prepara informes. Cada respuesta se basa en el resultado real de las herramientas, nunca en lo que imagina el modelo.',
     status: 'Beta cerrada con testers',
     ctaWebsite: 'Visitar capibara6.com',
-    cta: 'Solicitar demo',
+    cta: 'Solicitar acceso a la beta',
+    ctaDocs: 'Ver documentación',
     stats: [
       ['94', 'herramientas que puede usar'],
       ['30+', 'integraciones'],
@@ -152,6 +154,9 @@ const Capibara6 = () => {
               <Link to="/contact" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
                 {c.cta}
               </Link>
+              <a href="https://github.com/anachroni-co/capibara6-docs" target="_blank" rel="noopener noreferrer" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
+                {c.ctaDocs} ↗
+              </a>
             </div>
           </motion.div>
 
