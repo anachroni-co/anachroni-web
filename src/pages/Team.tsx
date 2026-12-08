@@ -6,8 +6,8 @@ import { card, fadeUp } from '../components/ui';
 import Icon from '../components/Icon';
 
 const founders = [
-  { name: 'Marco Durán Cabobianco', initials: 'MD', linkedin: 'https://www.linkedin.com/in/marco-duran-ai/' },
-  { name: 'Alexia Ruíz Aleman', initials: 'AR', linkedin: 'https://www.linkedin.com/in/ruiz-aleman/' }
+  { name: 'Marco Durán Cabobianco', photo: '/images/team/marco-duran-cabobianco.webp', linkedin: 'https://www.linkedin.com/in/marco-duran-ai/' },
+  { name: 'Alexia Ruíz Aleman', photo: '/images/team/alexia-ruiz-aleman.webp', linkedin: 'https://www.linkedin.com/in/ruiz-aleman/' }
 ];
 
 const achievementIcons: Record<string, string> = {
@@ -43,9 +43,14 @@ const Team = () => {
             <div className="grid gap-6 md:grid-cols-2">
               {founders.map(f => (
                 <div key={f.name} className={`${card} flex items-center gap-6`}>
-                  <div className="flex items-center justify-center flex-shrink-0 w-20 h-20 text-2xl font-light rounded-full bg-gradient-to-br from-purple-600 to-indigo-600">
-                    {f.initials}
-                  </div>
+                  <img
+                    src={f.photo}
+                    alt={f.name}
+                    width={80}
+                    height={80}
+                    decoding="async"
+                    className="flex-shrink-0 object-cover w-20 h-20 rounded-full ring-2 ring-purple-500/40"
+                  />
                   <div>
                     <h3 className="mb-1 text-2xl font-light">{f.name}</h3>
                     <p className="mb-3 text-purple-300">{t.team.founderRole}</p>
