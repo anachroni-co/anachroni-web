@@ -75,7 +75,7 @@ export const translations = {
             tagline: "AI agents that do real work for your business",
             description: "One chat connected to 94 tools across Google Workspace, WhatsApp, CRM, ERP with e-invoicing and marketing automation. Answers anchored to real results, an isolated workspace per user, and SaaS, on-premise or hybrid deployment.",
             cta: "Discover Capibara6",
-            link: "/capibara6"
+            link: "https://capibara6.com"
           },
           {
             name: "CapibaraGPT",
@@ -350,7 +350,7 @@ export const translations = {
             tagline: "Agentes de IA que hacen trabajo real para tu empresa",
             description: "Un solo chat conectado a 94 herramientas: Google Workspace, WhatsApp, CRM, ERP con facturación electrónica y automatización de marketing. Respuestas basadas en resultados reales, un espacio aislado por usuario y despliegue SaaS, on-premise o híbrido.",
             cta: "Descubre Capibara6",
-            link: "/capibara6"
+            link: "https://capibara6.com"
           },
           {
             name: "CapibaraGPT",

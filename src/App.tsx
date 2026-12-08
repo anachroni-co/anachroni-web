@@ -262,19 +262,33 @@ const AppContent = () => {
                       {t.home.products.subtitle}
                     </p>
                     <div className="grid gap-8 md:grid-cols-2">
-                      {t.home.products.items.map((product: any) => (
-                        <Link
-                          key={product.name}
-                          to={product.link}
-                          className="flex flex-col p-8 transition-all border rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/50 hover:scale-[1.02]"
-                        >
-                          <span className="self-start mb-4 px-3 py-1 text-xs rounded-full border border-purple-400/40 bg-purple-900/40 text-purple-200">{product.badge}</span>
-                          <h3 className="mb-2 text-3xl font-light">{product.name}</h3>
-                          <p className="mb-4 text-lg text-purple-200">{product.tagline}</p>
-                          <p className="mb-6 text-gray-300">{product.description}</p>
-                          <span className="mt-auto text-sm font-medium text-purple-300">→ {product.cta}</span>
-                        </Link>
-                      ))}
+                      {t.home.products.items.map((product: any) => {
+                        const productClass = "flex flex-col p-8 transition-all border rounded-2xl bg-gradient-to-br from-purple-900/30 to-purple-800/10 backdrop-blur-sm border-purple-500/20 hover:border-purple-500/50 hover:scale-[1.02]";
+                        const productContent = (
+                          <>
+                            <span className="self-start mb-4 px-3 py-1 text-xs rounded-full border border-purple-400/40 bg-purple-900/40 text-purple-200">{product.badge}</span>
+                            <h3 className="mb-2 text-3xl font-light">{product.name}</h3>
+                            <p className="mb-4 text-lg text-purple-200">{product.tagline}</p>
+                            <p className="mb-6 text-gray-300">{product.description}</p>
+                            <span className="mt-auto text-sm font-medium text-purple-300">→ {product.cta}</span>
+                          </>
+                        );
+                        return /^https?:\/\//.test(product.link) ? (
+                          <a
+                            key={product.name}
+                            href={product.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={productClass}
+                          >
+                            {productContent}
+                          </a>
+                        ) : (
+                          <Link key={product.name} to={product.link} className={productClass}>
+                            {productContent}
+                          </Link>
+                        );
+                      })}
                     </div>
                   </motion.div>
 
