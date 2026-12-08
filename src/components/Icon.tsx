@@ -1,9 +1,9 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  BarChart3, Brain, Building2, Check, CircleCheck, CircleHelp, Cloud, Compass,
-  Cpu, Dna, FastForward, FileText, Globe, House, Landmark, Lightbulb, Lock, MessageCircle,
-  Microscope, Minimize2, Monitor, Package, Palette, Recycle, Repeat, Rocket,
-  Scale, ScrollText, Search, ShieldCheck, Shuffle, Sparkles, Sprout, Tag,
+  Atom, BarChart3, Brain, Building2, Check, CircleCheck, CircleHelp, Cloud, Compass,
+  Cpu, Dna, FastForward, FileText, Flame, Globe, House, Landmark, Lightbulb, Lock, MessageCircle,
+  Microscope, Minimize2, Monitor, Package, Palette, Puzzle, Recycle, Repeat, Rocket,
+  Scale, ScrollText, Search, ShieldCheck, Shuffle, SlidersHorizontal, Sparkles, Sprout, Tag,
   Target, Users, Wrench, Zap
 } from 'lucide-react';
 
@@ -16,7 +16,7 @@ const ICONS: Record<string, LucideIcon> = {
   '🛡️': ShieldCheck, '⚖️': Scale, '❓': CircleHelp, '🔎': Search, '✅': CircleCheck,
   '📜': ScrollText, '💭': MessageCircle, '🏷️': Tag, '🔁': Repeat, '🧭': Compass,
   '🔐': Lock, '🧠': Brain, '📄': FileText, '☁️': Cloud, '🏢': Building2,
-  '🔀': Shuffle, '👥': Users, '🧬': Dna, '🔬': Microscope, '🧮': Cpu, '⏩': FastForward, '🌐': Globe, '✓': Check
+  '🔀': Shuffle, '👥': Users, '🧬': Dna, '🔬': Microscope, '🧮': Cpu, '⏩': FastForward, '🌐': Globe, '⚛️': Atom, '🔥': Flame, '🧩': Puzzle, '🎛️': SlidersHorizontal, '✓': Check
 };
 
 const SIZES = {
