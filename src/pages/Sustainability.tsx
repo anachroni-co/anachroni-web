@@ -3,6 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import { card, fadeUp, statusNote } from '../components/ui';
+import Icon from '../components/Icon';
 
 const content = {
   en: {
@@ -15,7 +16,7 @@ const content = {
     ],
     practicesTitle: 'Efficiency by design',
     practices: [
-      ['🖥️', 'CPU-first training', 'Models from ~4M to ~202M parameters train on Google Axion ARM64 CPUs (c4a-standard-32) with JAX. Measured throughput was 8–12× better than initial estimates.'],
+      ['🖥️', 'CPU-first training', 'The native hybrid backbone, from ~3M to ~520M parameters, trains on Google Axion ARM64 CPUs (c4a-standard-32) with JAX, without GPUs.'],
       ['⚡', 'Lean inference', 'KV caching speeds up decoding 1.21× and INT8 quantization cuts memory by four with a 100% greedy match, so models run on commodity hardware.'],
       ['🏠', 'Local first', 'Answers come from the local model by default. A stronger external model is only called when the local one flags uncertainty, plus a small exploration sample.'],
       ['🗜️', 'Fewer tokens', 'Retrieved and web context is compressed with TOON, so each request needs fewer input tokens and less compute.'],
@@ -35,7 +36,7 @@ const content = {
     ],
     practicesTitle: 'Eficiencia desde el diseño',
     practices: [
-      ['🖥️', 'Entrenamiento en CPU', 'Modelos de ~4M a ~202M parámetros se entrenan en CPUs Google Axion ARM64 (c4a-standard-32) con JAX. El rendimiento medido fue de 8 a 12 veces mejor que las estimaciones iniciales.'],
+      ['🖥️', 'Entrenamiento en CPU', 'El backbone híbrido nativo, de ~3M a ~520M parámetros, se entrena en CPUs Google Axion ARM64 (c4a-standard-32) con JAX, sin GPU.'],
       ['⚡', 'Inferencia ligera', 'La caché KV acelera la decodificación 1,21× y la cuantización INT8 reduce la memoria a la cuarta parte con un 100% de coincidencia greedy, así que los modelos funcionan en hardware corriente.'],
       ['🏠', 'Primero en local', 'Las respuestas salen por defecto del modelo local. Solo se llama a un modelo externo más potente cuando el local indica incertidumbre, más una pequeña muestra de exploración.'],
       ['🗜️', 'Menos tokens', 'El contexto recuperado y de la web se comprime con TOON, así que cada petición necesita menos tokens de entrada y menos cómputo.'],
@@ -84,7 +85,7 @@ const Sustainability = () => {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {c.practices.map(([icon, title, desc], i) => (
                 <motion.div key={title} {...fadeUp(i * 0.04)} className={card}>
-                  <div className="mb-3 text-3xl">{icon}</div>
+                  <Icon name={icon} className="mb-4" />
                   <h3 className="mb-2 text-xl font-light">{title}</h3>
                   <p className="text-gray-300">{desc}</p>
                 </motion.div>

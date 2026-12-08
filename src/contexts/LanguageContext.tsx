@@ -1,141 +1,56 @@
-import React, { createContext, useContext, useState, useCallback, ReactNode, useEffect } from 'react';
+import React, { createContext, useContext, useCallback, ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-type Language = 'en' | 'es';
+export type Language = 'en' | 'es';
+
+// El idioma lo decide la URL: español en la raíz (/capibara6) e inglés con
+// prefijo (/en/capibara6). Así cada idioma tiene su propia URL indexable y
+// Google puede relacionarlas con hreflang. No se detecta por navegador ni por
+// geolocalización: Googlebot rastrea en inglés y vería siempre una sola versión.
+export const EN_PREFIX = '/en';
+
+export const languageFromPath = (pathname: string): Language =>
+  pathname === EN_PREFIX || pathname.startsWith(`${EN_PREFIX}/`) ? 'en' : 'es';
+
+/** Quita el prefijo de idioma: "/en/team" → "/team", "/en" → "/". */
+export const stripLocale = (pathname: string): string => {
+  if (languageFromPath(pathname) !== 'en') return pathname || '/';
+  const rest = pathname.slice(EN_PREFIX.length);
+  return rest === '' ? '/' : rest;
+};
+
+/** Ruta interna en el idioma dado: ("/team", "en") → "/en/team". */
+export const localizePath = (path: string, lang: Language): string => {
+  const base = stripLocale(path);
+  if (lang === 'es') return base;
+  return base === '/' ? `${EN_PREFIX}/` : `${EN_PREFIX}${base}`;
+};
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
-  detectedCountry?: string;
+  /** Misma página en el otro idioma (para el selector). */
+  alternatePath: string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-interface LanguageProviderProps {
-  children: ReactNode;
-}
-
-export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
-  const [detectedCountry, setDetectedCountry] = useState<string>();
-  
-  // Detectar idioma inicial con múltiples estrategias
-  const getInitialLanguage = async (): Promise<Language> => {
-    if (typeof window === 'undefined') return 'en';
-
-    // 1. Primero verificar localStorage (preferencia del usuario)
-    const savedLang = localStorage.getItem('preferred-language') as Language;
-    if (savedLang === 'es' || savedLang === 'en') {
-      return savedLang;
-    }
-
-    // 2. Detectar por geolocalización si está disponible
-    try {
-      const geoLang = await detectLanguageByLocation();
-      if (geoLang) return geoLang;
-    } catch (error) {
-      console.log('Geolocation detection failed, falling back to browser language');
-    }
-
-    // 3. Detectar por idioma del navegador (mejorado)
-    const browserLang = navigator.language.toLowerCase();
-    const languages = navigator.languages?.map(lang => lang.toLowerCase()) || [browserLang];
-    
-    // Códigos de países/regiones hispanohablantes
-    const spanishCodes = [
-      'es', 'es-es', 'es-mx', 'es-ar', 'es-co', 'es-ve', 'es-pe', 
-      'es-cl', 'es-ec', 'es-gt', 'es-cu', 'es-bo', 'es-do', 
-      'es-hn', 'es-py', 'es-sv', 'es-ni', 'es-cr', 'es-pa', 
-      'es-uy', 'es-gq'
-    ];
-
-    // Verificar si algún idioma del navegador es español
-    const hasSpanish = languages.some(lang => 
-      spanishCodes.some(code => lang.startsWith(code))
-    );
-
-    return hasSpanish ? 'es' : 'en';
-  };
-
-  // Detectar idioma por geolocalización
-  const detectLanguageByLocation = (): Promise<Language | null> => {
-    return new Promise((resolve) => {
-      if (!navigator.geolocation) {
-        resolve(null);
-        return;
-      }
-
-      const timeout = setTimeout(() => resolve(null), 5000); // 5 segundos timeout
-
-      navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          clearTimeout(timeout);
-          try {
-            // Usar un servicio de geocodificación reversa para obtener el país
-            const response = await fetch(
-              `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${position.coords.latitude}&longitude=${position.coords.longitude}&localityLanguage=en`
-            );
-            const data = await response.json();
-            const countryCode = data.countryCode?.toLowerCase();
-            
-            setDetectedCountry(data.country || 'Unknown');
-
-            // Países hispanohablantes
-            const spanishCountries = [
-              'es', 'mx', 'ar', 'co', 've', 'pe', 'cl', 'ec', 'gt', 
-              'cu', 'bo', 'do', 'hn', 'py', 'sv', 'ni', 'cr', 'pa', 
-              'uy', 'gq'
-            ];
-
-            resolve(spanishCountries.includes(countryCode) ? 'es' : 'en');
-          } catch (error) {
-            console.error('Error getting location data:', error);
-            resolve(null);
-          }
-        },
-        () => {
-          clearTimeout(timeout);
-          resolve(null);
-        },
-        { timeout: 5000, enableHighAccuracy: false }
-      );
-    });
-  };
-
-  const [language, setLanguageState] = useState<Language>('en');
-  const [isInitialized, setIsInitialized] = useState(false);
-
-  // Inicializar idioma al cargar el componente
-  useEffect(() => {
-    const initializeLanguage = async () => {
-      const initialLang = await getInitialLanguage();
-      setLanguageState(initialLang);
-      setIsInitialized(true);
-    };
-
-    initializeLanguage();
-  }, []);
+export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const language = languageFromPath(pathname);
+  const other: Language = language === 'en' ? 'es' : 'en';
+  const alternatePath = localizePath(pathname, other);
 
   const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang);
-    // Guardar en localStorage para persistencia
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('preferred-language', lang);
-    }
-  }, []);
+    if (lang !== language) navigate(localizePath(pathname, lang) + search + hash);
+  }, [language, navigate, pathname, search, hash]);
 
-  const toggleLanguage = useCallback(() => {
-    setLanguage(language === 'en' ? 'es' : 'en');
-  }, [language, setLanguage]);
-
-  const value: LanguageContextType = {
-    language: isInitialized ? language : 'en', // Fallback hasta que se inicialice
-    setLanguage,
-    toggleLanguage,
-    detectedCountry
-  };
+  const toggleLanguage = useCallback(() => setLanguage(other), [other, setLanguage]);
 
   return (
-    <LanguageContext.Provider value={value}>
+    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, alternatePath }}>
       {children}
     </LanguageContext.Provider>
   );

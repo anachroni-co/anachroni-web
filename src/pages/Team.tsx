@@ -3,6 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import { card, fadeUp } from '../components/ui';
+import Icon from '../components/Icon';
 
 const founders = [
   { name: 'Marco Durán Cabobianco', initials: 'MD', linkedin: 'https://www.linkedin.com/in/marco-duran-ai/' },
@@ -32,7 +33,7 @@ const Team = () => {
         <div className="max-w-6xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <h1 className="flex items-center gap-3 mb-6 text-4xl font-light md:text-5xl">
-              <span>👥</span> {t.team.title}
+              {t.team.title}
             </h1>
             <p className="max-w-3xl mb-16 text-xl text-gray-300">{t.team.subtitle}</p>
           </motion.div>
@@ -72,9 +73,7 @@ const Team = () => {
               {t.team.achievements.map((achievement, index) => (
                 <motion.div key={achievement.title} {...fadeUp(index * 0.05)} className={card}>
                   <div className="flex items-start gap-4">
-                    <span className="flex items-center justify-center flex-shrink-0 w-12 h-12 text-2xl rounded-lg bg-purple-900/30">
-                      {achievementIcons[achievement.icon]}
-                    </span>
+                    <Icon name={achievementIcons[achievement.icon] ?? '✨'} />
                     <div>
                       <h3 className="mb-2 text-xl font-light">{achievement.title}</h3>
                       <p className="text-gray-300">{achievement.description}</p>

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link } from '../components/LocalizedLink';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations';
 import SEO from '../components/SEO';
 import { card, fadeUp, statusNote } from '../components/ui';
+import Icon from '../components/Icon';
 
 const REPO_URL = 'https://github.com/anachroni-co/capibaraGPT_v3';
 
@@ -16,18 +17,32 @@ const content = {
     relation: 'CapibaraGPT is our research foundation model. Looking for a ready-to-use product for your business? See',
     capabilitiesTitle: 'What makes CapibaraGPT v3 different',
     capabilities: [
-      { icon: '💭', title: 'Think-Anywhere reasoning', description: 'The model can insert reasoning blocks at any point while generating, spending compute exactly where the task is hardest. Based on "Think Anywhere in Code Generation" (2026), trained with GRPO rewards.' },
-      { icon: '🏷️', title: 'Structured special tokens', description: 'Built-in <plan>, <verify>, <debug>, <search>, <web_search>, <fact_check>, <uncertain> and <lang:XX> tokens, stripped from the final answer or surfaced to the UI when useful.' },
-      { icon: '🔁', title: 'Self-improving data capture', description: 'Web searches, fact-checks and low-confidence answers routed to a stronger model are logged automatically as SFT and DPO training pairs.' },
-      { icon: '🖥️', title: 'CPU-first inference', description: 'Runs on commodity CPUs with no GPU: KV cache (1.21× decode speedup), INT8 (×4 less memory, 100% greedy match) and GGUF export for llama.cpp.' },
-      { icon: '⏩', title: 'Multi-token prediction', description: 'L-MTP look-ahead training (arXiv:2505.17505): −26% next-token loss after 600 CPU steps and 7 tokens per inference step.' },
-      { icon: '🗜️', title: 'TOON context compression', description: 'Retrieved and web context is serialized in Token-Oriented Object Notation, using ~30–40% fewer input tokens.' }
+      { icon: '💭', title: 'Think-Anywhere reasoning', description: 'Reasoning blocks can appear at any point of the generation, spending compute exactly where the task gets hard. Based on "Think Anywhere in Code Generation" (2026), trained with GRPO rewards, and filtered out of the stream in real time.' },
+      { icon: '🏷️', title: 'Extensible special tokens', description: '<plan>, <verify>, <debug>, <search>, <web_search>, <fact_check>, <uncertain> and <lang:XX> out of the box, plus a registry to add your own (e.g. <cite>). Internal ones are stripped; <uncertain> and <fact_check> reach the UI.' },
+      { icon: '🌐', title: 'Search exactly when needed', description: '<search> queries the local RAG store and <web_search> fetches live results (Brave, Serper or DuckDuckGo) at the exact token where the model needs them, and indexes them for future questions.' },
+      { icon: '🔀', title: 'Local first, with confidence routing', description: 'The local model answers by default. When it flags <uncertain> or <fact_check>, the ConfidenceRouter hands the question to a stronger external model and keeps both answers.' },
+      { icon: '🔁', title: 'Learns from its own use', description: 'Web searches, fact-checks, routed answers and uncertain spans become SFT and DPO training pairs automatically, building a dataset that improves the next model.' },
+      { icon: '🖥️', title: 'Production pipeline on CPU', description: 'KV cache (1.21× faster decoding), INT8 (×4 less memory, 100% greedy match), a FastAPI server with a bounded queue and a pass@k evaluation harness, all without a GPU.' },
+      { icon: '⏩', title: 'Multi-token prediction', description: 'L-MTP look-ahead training (arXiv:2505.17505): −26% next-token loss after 600 CPU steps and up to 7 tokens per inference step.' },
+      { icon: '🗜️', title: 'TOON context compression', description: 'Retrieved and web context is serialized in Token-Oriented Object Notation: ~30–40% fewer input tokens, lower API cost and more results per context window.' }
+    ],
+    updatesTitle: 'Latest in the repository',
+    updatesIntro: 'Recent work merged into the public repository.',
+    updates: [
+      ['Hybrid SSM + attention backbone', 'Selective scan in sequential, associative and chunked modes, checked in CI against a reference and a streaming continuation for outputs, states and gradients.'],
+      ['A numerically sound core', 'Causal attention, masked recurrence, FP32 normalization and optional tied embeddings enforced and covered by regression tests; L-MTP losses computed in FP32.'],
+      ['Modular submodels', 'A documented contract for plugging specialized submodels, with compatibility checks that reject mismatched modules.'],
+      ['Long-context and faster inference', 'KV-cache compression for long contexts and speculative decoding.'],
+      ['Tools for AI Act compliance', 'Safety guardrails and cryptographic watermarking of generated text.'],
+      ['An open research program', 'Public specification of nine research lines: SSMs, attention, memory, experts, data, scaling, compression, distributed training and training evolution.'],
+      ['Next: MareNostrum 5', 'Training on the EuroHPC supercomputer is being prepared; the pending steps are tracked in BACKLOG.md.']
     ],
     presetsTitle: 'Model sizes',
-    presetsIntro: 'Slim presets trained on Google Axion ARM64 (c4a-standard-32, 32 vCPU) with the JAX CPU backend — no GPU or TPU required. TPU v5e/v6e launchers are also available.',
-    presetHeaders: ['Preset', 'Parameters', 'Hidden size', 'Layers', 'Heads', 'Context', 'Axion tok/s', '5k steps'],
+    presetsIntro: 'Presets of the native hybrid backbone, trained on Google Axion ARM64 (c4a-standard-32, 32 vCPU) with the JAX CPU backend — no GPU or TPU required. Parameters measured by initialising each model, with a 32k BPE tokenizer and with the byte-level vocabulary (512). TPU v6e training support lives in training/tpu/.',
+    presetHeaders: ['Preset', 'Parameters (BPE 32k)', 'Parameters (bytes)', 'Hidden size', 'Layers', 'Heads', 'Context'],
+    presetsNote: 'Axion throughput is being re-measured for the native hybrid backbone; the figures published for the previous Slim model no longer apply.',
     cpuTitle: 'Runs anywhere',
-    cpuIntro: 'A pure-NumPy transformer backbone trains and runs on any CPU. Drop any GGUF file into models/ and it is picked up automatically.',
+    cpuIntro: 'A pure-NumPy transformer backbone trains and runs on any CPU, and its weights export straight to GGUF for llama.cpp. auto_backbone() picks the best available option: a GGUF file in models/, then Hugging Face, then NumPy.',
     numpyStats: [
       ['Architecture', '6 layers · 6 heads · d=384'],
       ['Parameters', '10.9M'],
@@ -58,18 +73,32 @@ const content = {
     relation: 'CapibaraGPT es nuestro modelo fundacional de investigación. ¿Buscas un producto listo para usar en tu empresa? Mira',
     capabilitiesTitle: 'Qué hace diferente a CapibaraGPT v3',
     capabilities: [
-      { icon: '💭', title: 'Razonamiento Think-Anywhere', description: 'El modelo puede insertar bloques de razonamiento en cualquier punto de la generación, dedicando cómputo justo donde la tarea es más difícil. Basado en "Think Anywhere in Code Generation" (2026) y entrenado con recompensas GRPO.' },
-      { icon: '🏷️', title: 'Tokens especiales estructurados', description: 'Tokens <plan>, <verify>, <debug>, <search>, <web_search>, <fact_check>, <uncertain> y <lang:XX> integrados, que se eliminan de la respuesta final o se muestran en la interfaz cuando aportan.' },
-      { icon: '🔁', title: 'Captura de datos que mejora el modelo', description: 'Las búsquedas web, las verificaciones y las respuestas de baja confianza derivadas a un modelo más potente se guardan automáticamente como pares de entrenamiento SFT y DPO.' },
-      { icon: '🖥️', title: 'Inferencia pensada para CPU', description: 'Funciona en CPUs normales sin GPU: caché KV (1,21× más rápido al decodificar), INT8 (×4 menos memoria, 100% de coincidencia greedy) y exportación GGUF para llama.cpp.' },
-      { icon: '⏩', title: 'Predicción de varios tokens', description: 'Entrenamiento L-MTP con anticipación (arXiv:2505.17505): −26% de pérdida tras 600 pasos en CPU y 7 tokens por paso de inferencia.' },
-      { icon: '🗜️', title: 'Compresión de contexto TOON', description: 'El contexto recuperado y de la web se serializa en Token-Oriented Object Notation, con un ~30–40% menos de tokens de entrada.' }
+      { icon: '💭', title: 'Razonamiento Think-Anywhere', description: 'Los bloques de razonamiento pueden aparecer en cualquier punto de la generación, dedicando cómputo justo donde la tarea se complica. Basado en "Think Anywhere in Code Generation" (2026), entrenado con recompensas GRPO y filtrado del streaming en tiempo real.' },
+      { icon: '🏷️', title: 'Tokens especiales ampliables', description: '<plan>, <verify>, <debug>, <search>, <web_search>, <fact_check>, <uncertain> y <lang:XX> de serie, y un registro para añadir los tuyos (por ejemplo, <cite>). Los internos se eliminan; <uncertain> y <fact_check> llegan a la interfaz.' },
+      { icon: '🌐', title: 'Busca justo cuando lo necesita', description: '<search> consulta la base RAG local y <web_search> trae resultados en vivo (Brave, Serper o DuckDuckGo) en el token exacto en que el modelo los necesita, y los indexa para futuras preguntas.' },
+      { icon: '🔀', title: 'Primero en local, con derivación por confianza', description: 'Responde el modelo local por defecto. Cuando marca <uncertain> o <fact_check>, el ConfidenceRouter pasa la pregunta a un modelo externo más potente y guarda ambas respuestas.' },
+      { icon: '🔁', title: 'Aprende de su propio uso', description: 'Las búsquedas web, las verificaciones, las respuestas derivadas y los fragmentos inciertos se convierten automáticamente en pares de entrenamiento SFT y DPO para el siguiente modelo.' },
+      { icon: '🖥️', title: 'Pipeline de producción en CPU', description: 'Caché KV (1,21× más rápido al decodificar), INT8 (×4 menos memoria, 100% de coincidencia greedy), servidor FastAPI con cola acotada y evaluación pass@k, todo sin GPU.' },
+      { icon: '⏩', title: 'Predicción de varios tokens', description: 'Entrenamiento L-MTP con anticipación (arXiv:2505.17505): −26% de pérdida tras 600 pasos en CPU y hasta 7 tokens por paso de inferencia.' },
+      { icon: '🗜️', title: 'Compresión de contexto TOON', description: 'El contexto recuperado y de la web se serializa en Token-Oriented Object Notation: un ~30–40% menos de tokens de entrada, menos coste de API y más resultados por ventana de contexto.' }
+    ],
+    updatesTitle: 'Lo último en el repositorio',
+    updatesIntro: 'Trabajo reciente incorporado al repositorio público.',
+    updates: [
+      ['Backbone híbrido SSM + atención', 'Scan selectivo en modo secuencial, asociativo y por bloques, contrastado en CI con una referencia y con la continuación en streaming para salidas, estados y gradientes.'],
+      ['Un núcleo numéricamente sólido', 'Atención causal, recurrencia enmascarada, normalización en FP32 y embeddings compartidos opcionales garantizados y cubiertos por tests de regresión; pérdidas L-MTP en FP32.'],
+      ['Submodelos modulares', 'Un contrato documentado para conectar submodelos especializados, con comprobaciones que rechazan módulos incompatibles.'],
+      ['Contexto largo e inferencia más rápida', 'Compresión de la caché KV para contextos largos y decodificación especulativa.'],
+      ['Herramientas para cumplir la AI Act', 'Salvaguardas de seguridad y marca de agua criptográfica en el texto generado.'],
+      ['Un programa de investigación abierto', 'Especificación pública de nueve líneas: SSM, atención, memoria, expertos, datos, escalado, compresión, entrenamiento distribuido y evolución del entrenamiento.'],
+      ['Próximo paso: MareNostrum 5', 'Se está preparando el entrenamiento en el superordenador de EuroHPC; los pasos pendientes están en BACKLOG.md.']
     ],
     presetsTitle: 'Tamaños de modelo',
-    presetsIntro: 'Configuraciones Slim entrenadas en Google Axion ARM64 (c4a-standard-32, 32 vCPU) con el backend de JAX para CPU, sin GPU ni TPU. También hay lanzadores para TPU v5e/v6e.',
-    presetHeaders: ['Preset', 'Parámetros', 'Dim. oculta', 'Capas', 'Cabezas', 'Contexto', 'tok/s Axion', '5k pasos'],
+    presetsIntro: 'Configuraciones del backbone híbrido nativo, entrenadas en Google Axion ARM64 (c4a-standard-32, 32 vCPU) con el backend de JAX para CPU, sin GPU ni TPU. Parámetros medidos inicializando cada modelo, con un tokenizador BPE de 32k y con el vocabulario de bytes (512). El soporte de entrenamiento en TPU v6e está en training/tpu/.',
+    presetHeaders: ['Preset', 'Parámetros (BPE 32k)', 'Parámetros (bytes)', 'Dim. oculta', 'Capas', 'Cabezas', 'Contexto'],
+    presetsNote: 'El rendimiento en Axion se está volviendo a medir para el backbone híbrido nativo; las cifras publicadas para el modelo Slim anterior ya no se aplican.',
     cpuTitle: 'Funciona en cualquier sitio',
-    cpuIntro: 'Un backbone transformer en NumPy puro se entrena y ejecuta en cualquier CPU. Basta con dejar un archivo GGUF en models/ para que se use automáticamente.',
+    cpuIntro: 'Un backbone transformer en NumPy puro se entrena y ejecuta en cualquier CPU, y sus pesos se exportan directamente a GGUF para llama.cpp. auto_backbone() elige la mejor opción disponible: un GGUF en models/, después Hugging Face y por último NumPy.',
     numpyStats: [
       ['Arquitectura', '6 capas · 6 cabezas · d=384'],
       ['Parámetros', '10,9M'],
@@ -94,11 +123,15 @@ const content = {
   }
 };
 
+// Backbone híbrido nativo (scripts/launch_axion_training.py, PRESETS).
+// Parámetros contados con jax.eval_shape sobre SlimFlaxModel + HybridModelConfig
+// (capibaraGPT_v3 @ bc1bf9f), con vocabulario BPE de 32k y de bytes (512).
 const presets = [
-  ['smoke', '~4M', '256', '4', '4', '256', '~25,000', '~1 min'],
-  ['small', '~34M', '512', '8', '8', '512', '~3,400', '~6 h'],
-  ['medium', '~114M', '768', '12', '12', '1024', '~800', '~27 h'],
-  ['full', '~202M', '1024', '12', '16', '2048', '~200', '~4 d']
+  ['smoke', '19.5M', '3.4M', '256', '4', '4', '256'],
+  ['small', '56.7M', '24.4M', '512', '8', '8', '512'],
+  ['medium', '128.9M', '80.5M', '768', '12', '12', '1024'],
+  ['full', '206.4M', '141.9M', '1024', '12', '16', '2048'],
+  ['large', '520.7M', '440.1M', '1280', '24', '20', '1024']
 ];
 
 const ggufModels = [
@@ -139,7 +172,7 @@ const Models = () => {
       <SEO
         title={t.models.title}
         description={t.models.subtitle}
-        keywords={['CapibaraGPT', 'Open Source LLM', 'Think-Anywhere', 'CPU inference', 'GGUF', 'Google Axion', 'Multilingual', 'Galician']}
+        keywords={['CapibaraGPT', 'open-source LLM', 'Think-Anywhere', 'CPU inference', 'GGUF', 'Google Axion', 'SSM', 'multilingual', 'Galician']}
         lang={language}
       />
       <div className="px-6 pt-24 pb-32 min-h-screen">
@@ -166,10 +199,10 @@ const Models = () => {
 
           <motion.section {...fadeUp()} className="mt-24">
             <h2 className="mb-10 text-3xl font-light md:text-4xl">{c.capabilitiesTitle}</h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {c.capabilities.map((item, i) => (
                 <motion.div key={item.title} {...fadeUp(i * 0.05)} className={card}>
-                  <div className="mb-3 text-3xl">{item.icon}</div>
+                  <Icon name={item.icon} className="mb-4" />
                   <h3 className="mb-3 text-xl font-light">{item.title}</h3>
                   <p className="text-gray-300">{item.description}</p>
                 </motion.div>
@@ -178,11 +211,28 @@ const Models = () => {
           </motion.section>
 
           <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-4 text-3xl font-light md:text-4xl">{c.updatesTitle}</h2>
+            <p className="mb-8 max-w-4xl text-lg text-gray-300">{c.updatesIntro}</p>
+            <ul className="grid gap-4 md:grid-cols-2">
+              {c.updates.map(([title, desc]) => (
+                <li key={title} className={`${card} flex items-start gap-4`}>
+                  <Icon name="✨" size="sm" className="mt-1" />
+                  <div>
+                    <h3 className="mb-1 text-lg font-light text-white">{title}</h3>
+                    <p className="text-gray-300">{desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
             <h2 className="mb-4 text-3xl font-light md:text-4xl">{c.presetsTitle}</h2>
             <p className="mb-8 max-w-4xl text-lg text-gray-300">{c.presetsIntro}</p>
             <div className={card}>
               <Table headers={c.presetHeaders} rows={presets} />
             </div>
+            <p className="mt-4 text-sm text-gray-400">{c.presetsNote}</p>
           </motion.section>
 
           <motion.section {...fadeUp()} className="mt-24">
