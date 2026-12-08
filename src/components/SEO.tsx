@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
+import { useLanguage, localizePath } from '../contexts/LanguageContext';
 
 interface SEOProps {
   title: string;
@@ -17,22 +18,33 @@ const SEO: React.FC<SEOProps> = ({
   title,
   description,
   keywords,
-  lang = 'en',
+  lang,
   image = 'https://anachroni.co/LogoGuayT.png',
   url,
   type = 'website',
   noindex = false
 }) => {
   const { pathname } = useLocation();
-  // GitHub Pages sirve cada ruta desde <ruta>/index.html: la URL canónica lleva barra final.
-  const pageUrl = url ?? `https://anachroni.co${pathname === '/' ? '/' : pathname.replace(/\/?$/, '/')}`;
+  const { language } = useLanguage();
+  const pageLang = lang ?? language;
+  // GitHub Pages sirve cada ruta desde <ruta>/index.html: las URLs llevan barra final.
+  const abs = (path: string) => `https://anachroni.co${path === '/' ? '/' : path.replace(/\/?$/, '/')}`;
+  const pageUrl = url ?? abs(pathname);
+  const esUrl = abs(localizePath(pathname, 'es'));
+  const enUrl = abs(localizePath(pathname, 'en'));
   const siteTitle = 'Anachroni';
   const fullTitle = title.includes(siteTitle) ? title : `${title} | ${siteTitle}`;
 
   return (
     <Helmet
-      htmlAttributes={{ lang }}
-      link={[{ rel: 'canonical', href: pageUrl }]}
+      htmlAttributes={{ lang: pageLang }}
+      link={[
+        { rel: 'canonical', href: pageUrl },
+        // Versiones por idioma; x-default = español (la raíz del sitio).
+        { rel: 'alternate', hrefLang: 'es', href: esUrl },
+        { rel: 'alternate', hrefLang: 'en', href: enUrl },
+        { rel: 'alternate', hrefLang: 'x-default', href: esUrl }
+      ]}
       title={fullTitle}
       meta={[
         {
@@ -75,6 +87,10 @@ const SEO: React.FC<SEOProps> = ({
         {
           property: 'og:site_name',
           content: 'Anachroni',
+        },
+        {
+          property: 'og:locale',
+          content: pageLang === 'es' ? 'es_ES' : 'en_US',
         },
         // Twitter
         {

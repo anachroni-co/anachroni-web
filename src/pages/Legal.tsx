@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useParams } from 'react-router-dom';
+import SEO from '../components/SEO';
 
 const Legal = () => {
   const { section = 'notice' } = useParams();
@@ -57,8 +58,17 @@ const Legal = () => {
     }
   };
 
+  const page = content[section as keyof typeof content];
+
   return (
     <div className="min-h-screen px-6 pt-24 pb-32">
+      {page && (
+        <SEO
+          title={page.title}
+          description={`${page.title} — Anachroni S. Coop Galega.`}
+          keywords={['Anachroni', 'legal']}
+        />
+      )}
       <div className="max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
