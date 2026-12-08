@@ -1,96 +1,180 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  
-  <!-- Homepage -->
   <url>
     <loc>https://anachroni.co/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-08</lastmod>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/" />
   </url>
-  
-  <!-- Models -->
+  <url>
+    <loc>https://anachroni.co/en/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/" />
+  </url>
   <url>
     <loc>https://anachroni.co/capibara6/</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/capibara6/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/capibara6/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/capibara6/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/capibara6/" />
   </url>
   <url>
-    <loc>https://anachroni.co/models/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://anachroni.co/en/capibara6/</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/models/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/models/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/capibara6/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/capibara6/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/capibara6/" />
   </url>
-  
-  <!-- Architecture -->
-  <url>
-    <loc>https://anachroni.co/architecture/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  <!-- Experimental Layers -->
-  <url>
-    <loc>https://anachroni.co/experimental-layers/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  <!-- Alignment -->
-  <url>
-    <loc>https://anachroni.co/alignment/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  <!-- Sustainability -->
-  <url>
-    <loc>https://anachroni.co/sustainability/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  <!-- Team -->
-  <url>
-    <loc>https://anachroni.co/team/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <!-- Contact -->
   <url>
     <loc>https://anachroni.co/contact/</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/contact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/contact/" />
   </url>
-  
-  <!-- Legal Pages -->
+  <url>
+    <loc>https://anachroni.co/en/contact/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/contact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/contact/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/models/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/models/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/models/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/en/models/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/models/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/models/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/models/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/architecture/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/architecture/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/architecture/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/architecture/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/en/architecture/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/architecture/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/architecture/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/architecture/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/alignment/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/alignment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/alignment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/alignment/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/en/alignment/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/alignment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/alignment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/alignment/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/sustainability/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/sustainability/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/sustainability/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/sustainability/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/en/sustainability/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/sustainability/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/sustainability/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/sustainability/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/team/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/team/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/team/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/team/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/en/team/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/team/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/team/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/team/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/experimental-layers/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/experimental-layers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/experimental-layers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/experimental-layers/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/en/experimental-layers/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/experimental-layers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/experimental-layers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/experimental-layers/" />
+  </url>
   <url>
     <loc>https://anachroni.co/legal/notice/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/notice/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/notice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/legal/notice/" />
   </url>
-  
+  <url>
+    <loc>https://anachroni.co/en/legal/notice/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/notice/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/notice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/legal/notice/" />
+  </url>
   <url>
     <loc>https://anachroni.co/legal/privacy/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/legal/privacy/" />
   </url>
-  
+  <url>
+    <loc>https://anachroni.co/en/legal/privacy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/legal/privacy/" />
+  </url>
 </urlset>
