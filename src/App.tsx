@@ -305,10 +305,16 @@ const AppContent = () => {
 
           {/* Mobile Menu Button */}
           <button 
-            className="ml-auto mr-2 text-white xl:hidden"
+            type="button"
+            className={`relative z-50 ml-auto mr-2 xl:hidden ${isMenuOpen ? 'text-gray-900' : 'text-white'}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? t.navigation.closeMenu : t.navigation.openMenu}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
             <svg 
+              aria-hidden="true"
+              focusable="false"
               className="w-6 h-6" 
               fill="none" 
               strokeLinecap="round" 
@@ -327,6 +333,7 @@ const AppContent = () => {
 
           {/* Mobile Menu */}
           <motion.div 
+            id="mobile-menu"
             className={`fixed inset-0 w-full h-screen min-h-screen z-40 xl:hidden ${isMenuOpen ? 'flex' : 'hidden'} bg-white text-gray-900 flex items-center justify-center`}
             style={{ backgroundColor: '#fff' }}
             initial={{ opacity: 0 }}

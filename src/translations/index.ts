@@ -9,7 +9,9 @@ export const translations = {
       contact: 'Contact',
       requestDemo: 'Request a demo',
       sustainability: 'Sustainability',
-      hybrid: 'Quantum'
+      hybrid: 'Quantum',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu'
     },
     home: {
       title: 'AI Models Designed for Your Specific Tasks',
@@ -248,7 +250,9 @@ export const translations = {
       contact: 'Contacto',
       requestDemo: 'Solicitar demo',
       sustainability: 'Sostenibilidad',
-      hybrid: 'Cuántica'
+      hybrid: 'Cuántica',
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú'
     },
     home: {
       title: 'Modelos de IA Diseñados para tus Tareas Específicas',
