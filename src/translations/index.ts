@@ -8,7 +8,8 @@ export const translations = {
       team: 'Team',
       contact: 'Contact',
       requestDemo: 'Request a demo',
-      sustainability: 'Sustainability'
+      sustainability: 'Sustainability',
+      hybrid: 'Quantum'
     },
     home: {
       title: 'AI Models Designed for Your Specific Tasks',
@@ -91,6 +92,14 @@ export const translations = {
         title: "Projects in development",
         subtitle: "R&D lines we are building today, from language models to operating systems, aerospace and industry.",
         items: [
+          {
+            name: "QMamba-R",
+            area: "Quantum · Hybrid computing",
+            status: "In preparation",
+            link: "/hybrid-computing",
+            cta: "See the project",
+            description: "A hybrid quantum-classical architecture that combines state-space models with a neutral-atom quantum processor on EuroHPC infrastructure, applied to plasma stability in nuclear fusion."
+          },
           {
             name: "Capibara Slim",
             area: "AI · Foundation model",
@@ -238,7 +247,8 @@ export const translations = {
       team: 'Equipo',
       contact: 'Contacto',
       requestDemo: 'Solicitar demo',
-      sustainability: 'Sostenibilidad'
+      sustainability: 'Sostenibilidad',
+      hybrid: 'Cuántica'
     },
     home: {
       title: 'Modelos de IA Diseñados para tus Tareas Específicas',
@@ -321,6 +331,14 @@ export const translations = {
         title: "Proyectos en desarrollo",
         subtitle: "Líneas de I+D que estamos construyendo hoy: de modelos de lenguaje a sistemas operativos, aeroespacial e industria.",
         items: [
+          {
+            name: "QMamba-R",
+            area: "Cuántica · Computación híbrida",
+            status: "En preparación",
+            link: "/hybrid-computing",
+            cta: "Ver el proyecto",
+            description: "Una arquitectura híbrida cuántico-clásica que combina modelos de espacio de estados con un procesador cuántico de átomos neutros sobre infraestructura EuroHPC, aplicada a la estabilidad del plasma en fusión nuclear."
+          },
           {
             name: "Capibara Slim",
             area: "IA · Modelo fundacional",

@@ -13,6 +13,7 @@ import Team from './pages/Team';
 import Contact from './pages/Contact';
 import Legal from './pages/Legal';
 import Sustainability from './pages/Sustainability';
+import HybridComputing from './pages/HybridComputing';
 import SEO from './components/SEO';
 import SchemaMarkup from './components/SchemaMarkup';
 import { LanguageProvider, useLanguage, stripLocale, EN_PREFIX } from './contexts/LanguageContext';
@@ -47,6 +48,7 @@ const AppContent = () => {
     ['/models', t.navigation.models],
     ['/architecture', t.navigation.architecture],
     ['/alignment', t.navigation.alignment],
+    ['/hybrid-computing', t.navigation.hybrid],
     ['/sustainability', t.navigation.sustainability],
     ['/team', t.navigation.team],
     ['/contact', t.navigation.contact]
@@ -223,6 +225,13 @@ const AppContent = () => {
                             )}
                           </>
                         );
+                        if (project.link?.startsWith('/')) {
+                          return (
+                            <Link key={project.name} to={project.link} className={`${cardClass} hover:scale-[1.02]`}>
+                              {content}
+                            </Link>
+                          );
+                        }
                         return project.link ? (
                           <a
                             key={project.name}
@@ -360,6 +369,7 @@ const AppContent = () => {
               <Route path={`${prefix}/architecture`} element={<Architecture />} />
               <Route path={`${prefix}/alignment`} element={<Alignment />} />
               <Route path={`${prefix}/sustainability`} element={<Sustainability />} />
+              <Route path={`${prefix}/hybrid-computing`} element={<HybridComputing />} />
               <Route path={`${prefix}/team`} element={<Team />} />
               <Route path={`${prefix}/contact`} element={<Contact />} />
               <Route path={`${prefix}/legal/:section`} element={<Legal />} />

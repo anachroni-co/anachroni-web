@@ -54,6 +54,17 @@ const ROUTES = {
     },
     priority: '0.8'
   },
+  '/hybrid-computing': {
+    es: {
+      title: 'Computación híbrida IA-cuántica: QMamba-R | Anachroni',
+      description: 'Nuestra línea de I+D en computación híbrida une HPC, IA y procesadores cuánticos. QMamba-R: modelos de espacio de estados y una QPU de átomos neutros para la fusión.'
+    },
+    en: {
+      title: 'Hybrid quantum AI computing: QMamba-R | Anachroni',
+      description: 'Our hybrid computing R&D line combines HPC, AI and quantum processors. QMamba-R: state-space models and a neutral-atom QPU for plasma stability in fusion.'
+    },
+    priority: '0.7'
+  },
   '/models': { priority: '0.8' },
   '/architecture': { priority: '0.6' },
   '/alignment': { priority: '0.6' },
