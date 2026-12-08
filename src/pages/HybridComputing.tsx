@@ -20,6 +20,7 @@ const content = {
     projectStatus: 'R&D project · in preparation',
     projectTitle: 'QMamba-R',
     projectLead: 'A hybrid quantum-classical architecture that combines state-space models with quantum processing units (QPUs), designed to run on EuroHPC infrastructure.',
+    infraText: 'QMamba-R is designed for the European supercomputing and quantum computing infrastructure of the EuroHPC Joint Undertaking.',
     elements: [
       ['🔀', 'Hybrid SSM + QPU architecture', 'Mamba-style state-space models handle the time series; the quantum processor is called for the sub-problems where it can contribute.'],
       ['🔥', 'Use case: plasma stability', 'Applied to the stabilisation of plasma in nuclear fusion reactors, where fast and reliable predictions of instabilities are critical.'],
@@ -54,6 +55,7 @@ const content = {
     projectStatus: 'Proyecto de I+D · en preparación',
     projectTitle: 'QMamba-R',
     projectLead: 'Una arquitectura híbrida cuántico-clásica que combina modelos de espacio de estados con procesadores cuánticos (QPU), diseñada para ejecutarse sobre la infraestructura de EuroHPC.',
+    infraText: 'QMamba-R se diseña para la infraestructura europea de supercomputación y computación cuántica de EuroHPC Joint Undertaking.',
     elements: [
       ['🔀', 'Arquitectura híbrida SSM + QPU', 'Los modelos de espacio de estados tipo Mamba se encargan de las series temporales; el procesador cuántico entra en los subproblemas donde puede aportar.'],
       ['🔥', 'Caso de uso: estabilidad del plasma', 'Aplicado a la estabilización del plasma en reactores de fusión nuclear, donde predecir las inestabilidades rápido y con fiabilidad es crítico.'],
@@ -112,7 +114,13 @@ const HybridComputing = () => {
           <motion.section {...fadeUp()} className="mt-24">
             <p className="inline-block mb-4 px-4 py-2 text-sm rounded-full border border-amber-500/40 bg-amber-900/20 text-amber-200">{c.projectStatus}</p>
             <h2 className="mb-4 text-4xl font-light md:text-5xl">{c.projectTitle}</h2>
-            <p className="mb-10 max-w-4xl text-xl leading-relaxed text-gray-300">{c.projectLead}</p>
+            <p className="mb-8 max-w-4xl text-xl leading-relaxed text-gray-300">{c.projectLead}</p>
+            <div className={`${card} mb-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center`}>
+              <a href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener noreferrer" className="flex-shrink-0">
+                <img src="/partners/eurohpc-ju-negative.svg" alt="EuroHPC Joint Undertaking" width={276} height={120} className="h-24 w-auto sm:h-28" />
+              </a>
+              <p className="text-gray-300">{c.infraText}</p>
+            </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {c.elements.map(([icon, title, desc], i) => (
                 <motion.div key={title} {...fadeUp(i * 0.05)} className={card}>
