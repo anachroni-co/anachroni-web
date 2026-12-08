@@ -176,6 +176,7 @@ export const translations = {
     },
     contact: {
       title: "Try Capibara6 in your company",
+      seoDescription: "Request a Capibara6 demo with your own use case: AI agents for email, CRM, invoicing and WhatsApp, deployed as SaaS, on-premise or hybrid.",
       subtitle: "We are opening Capibara6 to a small number of companies that want to use it on real work. Tell us what you need and we will prepare a demo with your own use case.",
       whoTitle: "Who this is for",
       whoPoints: [
@@ -405,6 +406,7 @@ export const translations = {
     },
     contact: {
       title: "Prueba Capibara6 en tu empresa",
+      seoDescription: "Solicita una demo de Capibara6 con tu propio caso de uso: agentes de IA para correo, CRM, facturación y WhatsApp, en SaaS, on-premise o híbrido.",
       subtitle: "Estamos abriendo Capibara6 a un número reducido de empresas que quieran usarlo en trabajo real. Cuéntanos qué necesitas y preparamos una demo con tu propio caso de uso.",
       whoTitle: "Para quién es",
       whoPoints: [

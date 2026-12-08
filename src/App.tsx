@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import emailjs from '@emailjs/browser';
 import Models from './pages/Models';
@@ -411,6 +411,25 @@ const AppContent = () => {
   );
 };
 
+// SEO de la portada: solo en "/". Antes se pintaba en todas las rutas después
+// del <SEO> de cada página y lo sobrescribía (todas se titulaban "Home").
+const HomeSEO = () => {
+  const { pathname } = useLocation();
+  if (pathname !== '/') return null;
+  return (
+    <SEO
+      title="Anachroni: custom AI models and AI agents for business"
+      description="Anachroni designs and trains custom AI models optimized for specific tasks. We use the best curated datasets and the most optimized open-source models for maximum efficiency."
+      keywords={[
+        "AI", "Artificial Intelligence", "Custom AI Models", "LLM", "Large Language Model",
+        "AI Training", "Curated Datasets", "Open Source AI", "Model Optimization",
+        "Task-Specific AI", "Embedded AI", "Edge Computing", "Machine Learning", "Deep Learning",
+        "CapibaraGPT", "SSM", "State Space Model", "Mamba", "Sustainable AI"
+      ]}
+    />
+  );
+};
+
 const App = () => {
   return (
     <HelmetProvider>
@@ -418,16 +437,7 @@ const App = () => {
         <Router>
           <AppContent />
           <SchemaMarkup type="Organization" data={organizationSchema} />
-          <SEO
-            title="Home"
-            description="Anachroni designs and trains custom AI models optimized for specific tasks. We use the best curated datasets and the most optimized open-source models for maximum efficiency."
-            keywords={[
-              "AI", "Artificial Intelligence", "Custom AI Models", "LLM", "Large Language Model",
-              "AI Training", "Curated Datasets", "Open Source AI", "Model Optimization",
-              "Task-Specific AI", "Embedded AI", "Edge Computing", "Machine Learning", "Deep Learning",
-              "CapibaraGPT", "SSM", "State Space Model", "Mamba", "Sustainable AI"
-            ]}
-          />
+          <HomeSEO />
         </Router>
       </LanguageProvider>
     </HelmetProvider>
