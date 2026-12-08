@@ -12,7 +12,7 @@ const content = {
     subtitle: 'One chat that sends emails, books meetings, updates your CRM, issues invoices, replies on WhatsApp and builds reports — with every answer backed by what actually happened, never by what the model imagines.',
     status: 'Closed beta with testers',
     ctaWebsite: 'Visit capibara6.com',
-    cta: 'Request beta access',
+    cta: 'Request a demo',
     ctaSecondary: 'See the open-source model',
     stats: [
       ['94', 'function-calling tools'],
@@ -64,7 +64,7 @@ const content = {
     subtitle: 'Un solo chat que envía correos, agenda reuniones, actualiza tu CRM, emite facturas, responde por WhatsApp y prepara informes, y donde cada respuesta se basa en lo que de verdad ha pasado, nunca en lo que imagina el modelo.',
     status: 'Beta cerrada con testers',
     ctaWebsite: 'Visitar capibara6.com',
-    cta: 'Solicitar acceso a la beta',
+    cta: 'Solicitar demo',
     ctaSecondary: 'Ver el modelo open source',
     stats: [
       ['94', 'herramientas que puede usar'],

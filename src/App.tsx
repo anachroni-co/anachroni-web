@@ -85,8 +85,7 @@ const AppContent = () => {
               to="/contact" 
               className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2.5 ml-2 sm:ml-4 transition-all rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-lg shadow-purple-500/20"
             >
-              <span className="text-base sm:text-lg">🚀</span>
-              <span className="font-medium">{t.navigation.investNow}</span>
+              <span className="font-medium whitespace-nowrap">{t.navigation.requestDemo}</span>
             </Link>
           </div>
 
@@ -129,8 +128,7 @@ const AppContent = () => {
                 onClick={() => setIsMenuOpen(false)}
                 className="flex items-center gap-2 px-8 py-3 text-white transition-all rounded-lg shadow-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-purple-500/20"
               >
-                <span className="text-xl">🚀</span>
-                <span className="font-medium">{t.navigation.investNow}</span>
+                <span className="font-medium whitespace-nowrap">{t.navigation.requestDemo}</span>
               </Link>
             </div>
           </motion.div>
@@ -362,7 +360,6 @@ const AppContent = () => {
               </a>
               <Link to="/legal/notice" className="transition-colors hover:text-white">{t.footer.legalNotice}</Link>
               <Link to="/legal/privacy" className="transition-colors hover:text-white">{t.footer.privacyPolicy}</Link>
-              <Link to="/legal/investment" className="transition-colors hover:text-white">{t.footer.investmentInfo}</Link>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
