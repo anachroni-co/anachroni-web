@@ -41,7 +41,7 @@ const content = {
     backends: [
       ['🖥️', 'CPU', 'Default. The native hybrid backbone trains on Google Axion ARM64 with JAX; inference with INT8, GGUF/llama.cpp and a pure-NumPy backbone.'],
       ['⚡', 'GPU', 'Optional, via PyTorch + CUDA.'],
-      ['🧮', 'TPU', 'Optional, via JAX + Flax, with launchers for TPU v5e/v6e mesh topologies.']
+      ['🧮', 'TPU', 'Optional, via JAX + Flax, with a TPU v6e trainer and configuration in training/tpu/.']
     ],
     pipelineTitle: 'Self-improving inference loop',
     pipelineIntro: 'Every interaction can become training data. The ConfidenceRouter and the special-token handlers turn high-signal moments into new SFT and DPO pairs.',
@@ -97,7 +97,7 @@ const content = {
     backends: [
       ['🖥️', 'CPU', 'Por defecto. El backbone híbrido nativo se entrena en Google Axion ARM64 con JAX; inferencia con INT8, GGUF/llama.cpp y un backbone en NumPy puro.'],
       ['⚡', 'GPU', 'Opcional, con PyTorch + CUDA.'],
-      ['🧮', 'TPU', 'Opcional, con JAX + Flax y lanzadores para topologías TPU v5e/v6e.']
+      ['🧮', 'TPU', 'Opcional, con JAX + Flax y un entrenador y configuración para TPU v6e en training/tpu/.']
     ],
     pipelineTitle: 'Inferencia que mejora el modelo',
     pipelineIntro: 'Cada interacción puede convertirse en datos de entrenamiento. El ConfidenceRouter y los gestores de tokens especiales transforman los momentos más útiles en nuevos pares SFT y DPO.',

@@ -38,7 +38,7 @@ const content = {
       ['Next: MareNostrum 5', 'Training on the EuroHPC supercomputer is being prepared; the pending steps are tracked in BACKLOG.md.']
     ],
     presetsTitle: 'Model sizes',
-    presetsIntro: 'Presets of the native hybrid backbone, trained on Google Axion ARM64 (c4a-standard-32, 32 vCPU) with the JAX CPU backend — no GPU or TPU required. Parameters measured by initialising each model, with a 32k BPE tokenizer and with the byte-level vocabulary (512). TPU v5e/v6e launchers are also available.',
+    presetsIntro: 'Presets of the native hybrid backbone, trained on Google Axion ARM64 (c4a-standard-32, 32 vCPU) with the JAX CPU backend — no GPU or TPU required. Parameters measured by initialising each model, with a 32k BPE tokenizer and with the byte-level vocabulary (512). TPU v6e training support lives in training/tpu/.',
     presetHeaders: ['Preset', 'Parameters (BPE 32k)', 'Parameters (bytes)', 'Hidden size', 'Layers', 'Heads', 'Context'],
     presetsNote: 'Axion throughput is being re-measured for the native hybrid backbone; the figures published for the previous Slim model no longer apply.',
     cpuTitle: 'Runs anywhere',
@@ -94,7 +94,7 @@ const content = {
       ['Próximo paso: MareNostrum 5', 'Se está preparando el entrenamiento en el superordenador de EuroHPC; los pasos pendientes están en BACKLOG.md.']
     ],
     presetsTitle: 'Tamaños de modelo',
-    presetsIntro: 'Configuraciones del backbone híbrido nativo, entrenadas en Google Axion ARM64 (c4a-standard-32, 32 vCPU) con el backend de JAX para CPU, sin GPU ni TPU. Parámetros medidos inicializando cada modelo, con un tokenizador BPE de 32k y con el vocabulario de bytes (512). También hay lanzadores para TPU v5e/v6e.',
+    presetsIntro: 'Configuraciones del backbone híbrido nativo, entrenadas en Google Axion ARM64 (c4a-standard-32, 32 vCPU) con el backend de JAX para CPU, sin GPU ni TPU. Parámetros medidos inicializando cada modelo, con un tokenizador BPE de 32k y con el vocabulario de bytes (512). El soporte de entrenamiento en TPU v6e está en training/tpu/.',
     presetHeaders: ['Preset', 'Parámetros (BPE 32k)', 'Parámetros (bytes)', 'Dim. oculta', 'Capas', 'Cabezas', 'Contexto'],
     presetsNote: 'El rendimiento en Axion se está volviendo a medir para el backbone híbrido nativo; las cifras publicadas para el modelo Slim anterior ya no se aplican.',
     cpuTitle: 'Funciona en cualquier sitio',
