@@ -29,7 +29,7 @@ const content = {
     updatesTitle: 'Latest in the repository',
     updatesIntro: 'Recent work merged into the public repository.',
     updates: [
-      ['Hybrid SSM + attention backbone', 'Selective scan in three modes (reference, streaming and chunked) with parity tests in CI for outputs, states and gradients.'],
+      ['Hybrid SSM + attention backbone', 'Selective scan in sequential, associative and chunked modes, checked in CI against a reference and a streaming continuation for outputs, states and gradients.'],
       ['A numerically sound core', 'Causal attention, masked recurrence, FP32 normalization and tied embeddings enforced and covered by regression tests; L-MTP losses computed in FP32.'],
       ['Modular submodels', 'A documented contract for plugging specialized submodels, with compatibility checks that reject mismatched modules.'],
       ['Long-context and faster inference', 'KV-cache compression for long contexts and speculative decoding.'],
@@ -85,7 +85,7 @@ const content = {
     updatesTitle: 'Lo último en el repositorio',
     updatesIntro: 'Trabajo reciente incorporado al repositorio público.',
     updates: [
-      ['Backbone híbrido SSM + atención', 'Selective scan en tres modos (referencia, streaming y por bloques) con tests de paridad en CI para salidas, estados y gradientes.'],
+      ['Backbone híbrido SSM + atención', 'Scan selectivo en modo secuencial, asociativo y por bloques, contrastado en CI con una referencia y con la continuación en streaming para salidas, estados y gradientes.'],
       ['Un núcleo numéricamente sólido', 'Atención causal, recurrencia enmascarada, normalización en FP32 y embeddings compartidos garantizados y cubiertos por tests de regresión; pérdidas L-MTP en FP32.'],
       ['Submodelos modulares', 'Un contrato documentado para conectar submodelos especializados, con comprobaciones que rechazan módulos incompatibles.'],
       ['Contexto largo e inferencia más rápida', 'Compresión de la caché KV para contextos largos y decodificación especulativa.'],

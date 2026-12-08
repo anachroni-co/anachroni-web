@@ -147,7 +147,7 @@ export const translations = {
     },
     architecture: {
       title: 'Architecture',
-      subtitle: 'CapibaraGPT v3 is a modular Python stack covering the full model lifecycle: data pipelines, training, inference and evaluation, running on CPU, GPU or TPU from a single codebase.'
+      subtitle: 'CapibaraGPT v3 is a modular Python stack built around a native hybrid SSM + attention backbone, covering the full model lifecycle: data pipelines, training, inference and evaluation, on CPU, GPU or TPU from a single codebase.'
     },
     alignment: {
       title: 'Alignment & Safety',
@@ -386,7 +386,7 @@ export const translations = {
     },
     architecture: {
       title: 'Arquitectura',
-      subtitle: 'CapibaraGPT v3 es una plataforma modular en Python que cubre todo el ciclo de vida del modelo: datos, entrenamiento, inferencia y evaluación, en CPU, GPU o TPU con un mismo código.'
+      subtitle: 'CapibaraGPT v3 es una plataforma modular en Python construida alrededor de un backbone híbrido nativo SSM + atención, que cubre todo el ciclo de vida del modelo: datos, entrenamiento, inferencia y evaluación, en CPU, GPU o TPU con un mismo código.'
     },
     alignment: {
       title: 'Alineamiento y seguridad',
