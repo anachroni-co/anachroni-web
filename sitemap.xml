@@ -50,6 +50,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/contact/" />
   </url>
   <url>
+    <loc>https://anachroni.co/hybrid-computing/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/hybrid-computing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/hybrid-computing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/hybrid-computing/" />
+  </url>
+  <url>
+    <loc>https://anachroni.co/en/hybrid-computing/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/hybrid-computing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/hybrid-computing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anachroni.co/hybrid-computing/" />
+  </url>
+  <url>
     <loc>https://anachroni.co/models/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
