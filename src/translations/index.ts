@@ -7,14 +7,14 @@ export const translations = {
       alignment: 'Alignment',
       team: 'Team',
       contact: 'Contact',
-      investNow: 'Invest Now',
+      requestDemo: 'Request a demo',
       sustainability: 'Sustainability'
     },
     home: {
       title: 'AI Models Designed for Your Specific Tasks',
       subtitle: 'Anachroni designs and trains custom AI models optimized for your specific needs. We use the best curated datasets and the most optimized open-source models.',
       exploreModels: 'Discover Capibara6',
-      getAccess: 'Contact us',
+      getAccess: 'Request a Capibara6 demo',
       services: {
         title: 'What We Do',
         items: [
@@ -175,95 +175,49 @@ export const translations = {
       mission: 'We believe in building AI that is aligned not only with human values, but also with public interest and democratic transparency.'
     },
     contact: {
-      title: "Contact & Investment",
-      subtitle: "Join us in building efficient, honest AI models designed for specific tasks.",
-      investment: {
-        title: "Investment Opportunities",
-        whyInvest: "Why Invest in Anachroni?",
-        reasons: [
-          "Capibara6, our commercial platform, already in closed beta with testers",
-          "Part of Google for Startups program",
-          "Backed by ENISA and Spanish Government",
-          "Clear focus: compact, task-specific models that run on ordinary CPUs",
-          "Open-source research stack with public metrics and backlog"
-        ],
-        getInTouch: "Get in Touch",
-        contactText: "Interested in investing? Contact us to learn more about our investment opportunities and how you can be part of our journey.",
-        taxBenefits: {
-          title: "Tax Benefits",
-          description: "Taxpayers can deduct 50% of the amounts paid during the period for the subscription of shares or participations in new or recently created companies. In addition to the temporary capital contribution, they can contribute their business or professional knowledge suitable for the development of the entity in which they invest, under the terms established in the investment agreement between the taxpayer and the entity.",
-          maxDeduction: "The maximum deduction base will be 100,000 euros per year and will be made up of the acquisition value of the subscribed shares or participations.",
-          foreignInvestors: "Under Spain's Startup Law (Ley 28/2022), certified emerging companies pay a reduced 15% corporate tax rate instead of the standard 25% during their first years, and the law simplifies residence procedures for international entrepreneurs and remote workers. Tax treatment depends on each investor's residence: please check with your tax adviser."
-        },
-        form: {
-          title: "Contact Form",
-          name: "Name",
-          email: "Email",
-          company: "Company",
-          message: "Message",
-          submit: "Send Message",
-          sending: "Sending...",
-          success: "Thank you for your interest! We'll get back to you soon.",
-          error: "There was an error sending your message. Please try again."
-        }
+      title: "Try Capibara6 in your company",
+      subtitle: "We are opening Capibara6 to a small number of companies that want to use it on real work. Tell us what you need and we will prepare a demo with your own use case.",
+      whoTitle: "Who this is for",
+      whoPoints: [
+        "Companies that want to put AI agents to work on real tasks: email, calendar, CRM, invoicing, WhatsApp or reports",
+        "Teams with a concrete use case and someone who can test it during the beta",
+        "Organisations that need SaaS, on-premise or hybrid deployment with their data under control"
+      ],
+      includesTitle: "What the demo includes",
+      includes: [
+        "A 30–45 minute session with the team that builds Capibara6",
+        "Your use case running on your tools, not a generic presentation",
+        "A proposal for a pilot if it fits: scope, deployment and timeline"
+      ],
+      form: {
+        title: "Request a demo",
+        name: "Name",
+        email: "Work email",
+        company: "Company",
+        role: "Your role",
+        size: "Company size",
+        sizes: ["1–10 people", "11–50 people", "51–250 people", "More than 250"],
+        useCase: "What would you like Capibara6 to do in your company?",
+        useCasePlaceholder: "E.g. answer customer WhatsApp messages and log opportunities in our CRM",
+        tools: "Tools you use today (optional)",
+        toolsPlaceholder: "Google Workspace, Microsoft 365, HubSpot, Odoo…",
+        deployment: "Preferred deployment",
+        deployments: ["SaaS (cloud)", "On-premise", "Hybrid", "Not sure yet"],
+        timeline: "When would you like to start?",
+        timelines: ["This month", "In 1–3 months", "Just exploring"],
+        select: "Select…",
+        consent: "I agree that Anachroni will use these details to contact me about Capibara6.",
+        submit: "Request demo",
+        sending: "Sending...",
+        success: "Thank you! We will review your request and get back to you within two working days.",
+        error: "There was an error sending your request. Please try again or write to info@anachroni.co."
       },
-      strategicFocus: {
-        title: "Strategic Focus",
-        points: [
-          {
-            title: "Research & Development",
-            description: "Compact language models with hybrid state-space + attention architectures, CPU-first training and inference, and a multilingual focus on Galician, Spanish, Portuguese and English.",
-            icon: "🔬"
-          },
-          {
-            title: "Innovation",
-            description: "Think-Anywhere reasoning, quantization, alignment, explicit uncertainty and models that improve from their own interactions.",
-            icon: "💡"
-          }
-        ]
-      },
-      businessModel: {
-        title: "Business Model",
-        points: [
-          {
-            title: "Capibara6",
-            description: "Access to our AI agent platform, as SaaS or deployed on-premise or hybrid in the client's infrastructure.",
-            icon: "🦫"
-          },
-          {
-            title: "Custom Models",
-            description: "We design and train models for each client's specific tasks, on curated datasets and optimized open-source models.",
-            icon: "💼"
-          },
-          {
-            title: "Dual Licensing",
-            description: "CapibaraGPT v3 is open for research, with commercial licenses for startups, enterprises and OEM deployment.",
-            icon: "📊"
-          }
-        ]
-      },
-      industryAlliances: {
-        title: "Target Sectors",
-        points: [
-          {
-            title: "Robotics",
-            description: "We are looking for partners in robotics, embedded systems and consumer electronics, where models must run on limited hardware.",
-            icon: "🤖"
-          },
-          {
-            title: "Integration",
-            description: "Industrial automation, on-device assistants and private deployments that cannot depend on GPUs or external APIs.",
-            icon: "🔄"
-          }
-        ]
-      },
-      mission: "Our mission: build efficient, honest AI for each task, and put it in the hands of those who build the future."
+      otherContact: "For anything else, write to"
     },
     footer: {
       copyright: '© 2025 Anachroni',
       legalNotice: 'Legal Notice',
-      privacyPolicy: 'Privacy Policy',
-      investmentInfo: 'Investment Info'
+      privacyPolicy: 'Privacy Policy'
     },
     experimentalLayers: {
       title: 'Layers & Submodels',
@@ -282,14 +236,14 @@ export const translations = {
       alignment: 'Alineamiento',
       team: 'Equipo',
       contact: 'Contacto',
-      investNow: 'Invertir Ahora',
+      requestDemo: 'Solicitar demo',
       sustainability: 'Sostenibilidad'
     },
     home: {
       title: 'Modelos de IA Diseñados para tus Tareas Específicas',
       subtitle: 'Anachroni diseña y entrena modelos de IA personalizados optimizados para tus necesidades específicas. Usamos los mejores datasets curados y los modelos open-source más optimizados.',
       exploreModels: 'Descubre Capibara6',
-      getAccess: 'Contacta con nosotros',
+      getAccess: 'Solicitar demo de Capibara6',
       services: {
         title: 'Qué Hacemos',
         items: [
@@ -450,95 +404,49 @@ export const translations = {
       mission: 'Creemos en construir una IA que esté alineada no solo con los valores humanos, sino también con el interés público y la transparencia democrática.'
     },
     contact: {
-      title: "Contacto e Inversión",
-      subtitle: "Únete a nosotros para construir modelos de IA eficientes y honestos, diseñados para tareas concretas.",
-      investment: {
-        title: "Oportunidades de Inversión",
-        whyInvest: "¿Por qué invertir en Anachroni?",
-        reasons: [
-          "Capibara6, nuestra plataforma comercial, ya en beta cerrada con testers",
-          "Parte del programa Google for Startups",
-          "Apoyados por ENISA y el Gobierno Español",
-          "Enfoque claro: modelos compactos para tareas concretas que funcionan en CPUs normales",
-          "Plataforma de investigación open source con métricas y backlog públicos"
-        ],
-        getInTouch: "Contacta con Nosotros",
-        contactText: "¿Interesado en invertir? Contáctanos para conocer más sobre nuestras oportunidades de inversión y cómo puedes ser parte de nuestro viaje.",
-        taxBenefits: {
-          title: "Beneficios Fiscales",
-          description: "Los contribuyentes podrán deducirse el 50% de las cantidades satisfechas en el período por la suscripción de acciones o participaciones en empresas de nueva o reciente creación, pudiendo además de la aportación temporal al capital, aportar sus conocimientos empresariales o profesionales adecuados para el desarrollo de la entidad en la que invierten en los términos que establezca el acuerdo de inversión entre el contribuyente y la entidad.",
-          maxDeduction: "La base máxima de deducción será de 100.000 euros anuales y estará formada por el valor de adquisición de las acciones o participaciones suscritas.",
-          foreignInvestors: "Con la Ley de Startups (Ley 28/2022), las empresas emergentes certificadas tributan al 15% en el Impuesto de Sociedades en lugar del 25% general durante sus primeros años, y la ley simplifica los trámites de residencia para emprendedores internacionales y teletrabajadores. El tratamiento fiscal depende de la residencia de cada inversor: consulta con tu asesor fiscal."
-        },
-        form: {
-          title: "Formulario de Contacto",
-          name: "Nombre",
-          email: "Correo Electrónico",
-          company: "Empresa",
-          message: "Mensaje",
-          submit: "Enviar Mensaje",
-          sending: "Enviando...",
-          success: "¡Gracias por tu interés! Te responderemos pronto.",
-          error: "Hubo un error al enviar tu mensaje. Por favor, inténtalo de nuevo."
-        }
+      title: "Prueba Capibara6 en tu empresa",
+      subtitle: "Estamos abriendo Capibara6 a un número reducido de empresas que quieran usarlo en trabajo real. Cuéntanos qué necesitas y preparamos una demo con tu propio caso de uso.",
+      whoTitle: "Para quién es",
+      whoPoints: [
+        "Empresas que quieren poner agentes de IA a trabajar en tareas reales: correo, agenda, CRM, facturación, WhatsApp o informes",
+        "Equipos con un caso de uso concreto y alguien que pueda probarlo durante la beta",
+        "Organizaciones que necesitan despliegue SaaS, on-premise o híbrido con sus datos bajo control"
+      ],
+      includesTitle: "Qué incluye la demo",
+      includes: [
+        "Una sesión de 30–45 minutos con el equipo que desarrolla Capibara6",
+        "Tu caso de uso funcionando sobre tus herramientas, no una presentación genérica",
+        "Una propuesta de piloto si encaja: alcance, despliegue y plazos"
+      ],
+      form: {
+        title: "Solicitar demo",
+        name: "Nombre",
+        email: "Correo de empresa",
+        company: "Empresa",
+        role: "Tu puesto",
+        size: "Tamaño de la empresa",
+        sizes: ["1–10 personas", "11–50 personas", "51–250 personas", "Más de 250"],
+        useCase: "¿Qué te gustaría que Capibara6 hiciera en tu empresa?",
+        useCasePlaceholder: "Ej.: responder los WhatsApp de clientes y registrar las oportunidades en nuestro CRM",
+        tools: "Herramientas que usáis hoy (opcional)",
+        toolsPlaceholder: "Google Workspace, Microsoft 365, HubSpot, Odoo…",
+        deployment: "Despliegue preferido",
+        deployments: ["SaaS (nube)", "On-premise", "Híbrido", "Aún no lo sé"],
+        timeline: "¿Cuándo os gustaría empezar?",
+        timelines: ["Este mes", "En 1–3 meses", "Solo estoy explorando"],
+        select: "Selecciona…",
+        consent: "Acepto que Anachroni use estos datos para contactarme sobre Capibara6.",
+        submit: "Solicitar demo",
+        sending: "Enviando...",
+        success: "¡Gracias! Revisaremos tu solicitud y te responderemos en un máximo de dos días laborables.",
+        error: "Hubo un error al enviar tu solicitud. Inténtalo de nuevo o escribe a info@anachroni.co."
       },
-      strategicFocus: {
-        title: "Enfoque Estratégico",
-        points: [
-          {
-            title: "Investigación y Desarrollo",
-            description: "Modelos de lenguaje compactos con arquitecturas híbridas de espacio de estados y atención, entrenamiento e inferencia en CPU y foco multilingüe en gallego, español, portugués e inglés.",
-            icon: "🔬"
-          },
-          {
-            title: "Innovación",
-            description: "Razonamiento Think-Anywhere, cuantización, alineamiento, incertidumbre explícita y modelos que mejoran con sus propias interacciones.",
-            icon: "💡"
-          }
-        ]
-      },
-      businessModel: {
-        title: "Modelo de Negocio",
-        points: [
-          {
-            title: "Capibara6",
-            description: "Acceso a nuestra plataforma de agentes de IA, como SaaS o desplegada on-premise o en híbrido en la infraestructura del cliente.",
-            icon: "🦫"
-          },
-          {
-            title: "Modelos a medida",
-            description: "Diseñamos y entrenamos modelos para las tareas concretas de cada cliente, con datasets curados y modelos open source optimizados.",
-            icon: "💼"
-          },
-          {
-            title: "Licencia dual",
-            description: "CapibaraGPT v3 es abierto para investigación, con licencias comerciales para startups, empresas y despliegues OEM.",
-            icon: "📊"
-          }
-        ]
-      },
-      industryAlliances: {
-        title: "Sectores objetivo",
-        points: [
-          {
-            title: "Robótica",
-            description: "Buscamos socios en robótica, sistemas embebidos y electrónica de consumo, donde los modelos deben funcionar con hardware limitado.",
-            icon: "🤖"
-          },
-          {
-            title: "Integración",
-            description: "Automatización industrial, asistentes en el propio dispositivo y despliegues privados que no pueden depender de GPUs ni de APIs externas.",
-            icon: "🔄"
-          }
-        ]
-      },
-      mission: "Nuestra misión: construir IA eficiente y honesta para cada tarea, y ponerla en manos de quienes construyen el futuro."
+      otherContact: "Para cualquier otra consulta, escribe a"
     },
     footer: {
       copyright: '© 2025 Anachroni',
       legalNotice: 'Aviso Legal',
-      privacyPolicy: 'Política de Privacidad',
-      investmentInfo: 'Información de Inversión'
+      privacyPolicy: 'Política de Privacidad'
     },
     experimentalLayers: {
       title: 'Capas y submodelos',
