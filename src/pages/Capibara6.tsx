@@ -20,6 +20,11 @@ const content = {
       ['1', 'isolated workspace per user'],
       ['3', 'deployment modes']
     ],
+    videosTitle: 'See it in action',
+    videos: [
+      ['demo', 'Capibara6 in action: two requests running in parallel with their progress, the answer and the verifiable plan', 'In 18 seconds: ask for a report and a summary at once, watch each one progress step by step, and open the plan to check what was done.'],
+      ['importar-historial', 'Importing ChatGPT history from Integrations: preview, detected preferences and import', 'Bring your ChatGPT, Claude or Gemini history: Capibara6 shows the conversations and preferences it found, you pick what it should remember, and it uses them from then on.']
+    ],
     pillarsTitle: 'Why Capibara6 is different',
     pillars: [
       ['🧭', 'Answers anchored to reality', 'Every message becomes a verifiable plan (intent → plan → capability → artifact → event). What you see comes from the real tool result, and each answer carries a plan you can open and ask "why did you do that?".'],
@@ -71,6 +76,11 @@ const content = {
       ['30+', 'integraciones'],
       ['1', 'espacio aislado por usuario'],
       ['3', 'formas de desplegarlo']
+    ],
+    videosTitle: 'Míralo en acción',
+    videos: [
+      ['demo', 'Capibara6 en acción: dos peticiones en paralelo con su progreso, la respuesta y el plan verificable', 'En 18 segundos: pides un informe y un resumen a la vez, ves avanzar cada uno paso a paso y abres el plan para comprobar qué se hizo.'],
+      ['importar-historial', 'Importar el historial de ChatGPT desde Integraciones: vista previa, preferencias detectadas e importación', 'Trae tu historial de ChatGPT, Claude o Gemini: Capibara6 te enseña las conversaciones y preferencias que ha encontrado, eliges qué recordar y desde ese momento lo tiene en cuenta.']
     ],
     pillarsTitle: 'Qué hace diferente a Capibara6',
     pillars: [
@@ -150,6 +160,26 @@ const Capibara6 = () => {
                 <div className="text-gray-300">{label}</div>
               </div>
             ))}
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-10 text-3xl font-light md:text-4xl">{c.videosTitle}</h2>
+            <div className="grid gap-8 lg:grid-cols-2">
+              {c.videos.map(([file, alt, caption]) => (
+                <figure key={file} className={card}>
+                  <video
+                    className="w-full rounded-lg border border-purple-500/20"
+                    autoPlay muted loop playsInline preload="metadata"
+                    poster={`/videos/capibara6/${file}-poster.jpg`}
+                    aria-label={alt}
+                  >
+                    <source src={`/videos/capibara6/${file}.webm`} type="video/webm" />
+                    <source src={`/videos/capibara6/${file}.mp4`} type="video/mp4" />
+                  </video>
+                  <figcaption className="mt-4 text-gray-300">{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </motion.section>
 
           <motion.section {...fadeUp()} className="mt-24">
