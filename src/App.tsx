@@ -306,7 +306,7 @@ const AppContent = () => {
           {/* Mobile Menu Button */}
           <button 
             type="button"
-            className="ml-auto mr-2 text-white xl:hidden"
+            className={`relative z-50 ml-auto mr-2 xl:hidden ${isMenuOpen ? 'text-gray-900' : 'text-white'}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? t.navigation.closeMenu : t.navigation.openMenu}
             aria-expanded={isMenuOpen}
