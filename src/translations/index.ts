@@ -227,7 +227,7 @@ export const translations = {
       otherContact: "For anything else, write to"
     },
     footer: {
-      copyright: '© 2025 Anachroni',
+      copyright: 'Copyleft 2024–2027 Anachroni',
       legalNotice: 'Legal Notice',
       privacyPolicy: 'Privacy Policy'
     },
@@ -468,7 +468,7 @@ export const translations = {
       otherContact: "Para cualquier otra consulta, escribe a"
     },
     footer: {
-      copyright: '© 2025 Anachroni',
+      copyright: 'Copyleft 2024–2027 Anachroni',
       legalNotice: 'Aviso Legal',
       privacyPolicy: 'Política de Privacidad'
     },
