@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://anachroni.co/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/" />
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/" />
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/capibara6/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/capibara6/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/capibara6/" />
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/capibara6/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/capibara6/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/capibara6/" />
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/contact/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/contact/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/contact/" />
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/contact/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/contact/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/contact/" />
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/hybrid-computing/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/hybrid-computing/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/hybrid-computing/" />
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/hybrid-computing/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/hybrid-computing/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/hybrid-computing/" />
@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/models/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/models/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/models/" />
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/models/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/models/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/models/" />
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/architecture/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/architecture/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/architecture/" />
@@ -91,7 +91,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/architecture/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/architecture/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/architecture/" />
@@ -99,7 +99,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/alignment/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/alignment/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/alignment/" />
@@ -107,7 +107,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/alignment/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/alignment/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/alignment/" />
@@ -115,7 +115,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/sustainability/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/sustainability/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/sustainability/" />
@@ -123,7 +123,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/sustainability/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/sustainability/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/sustainability/" />
@@ -131,7 +131,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/team/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/team/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/team/" />
@@ -139,7 +139,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/team/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/team/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/team/" />
@@ -147,7 +147,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/experimental-layers/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/experimental-layers/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/experimental-layers/" />
@@ -155,7 +155,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/experimental-layers/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/experimental-layers/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/experimental-layers/" />
@@ -163,7 +163,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/legal/notice/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/notice/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/notice/" />
@@ -171,7 +171,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/legal/notice/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/notice/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/notice/" />
@@ -179,7 +179,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/legal/privacy/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/privacy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/privacy/" />
@@ -187,7 +187,7 @@
   </url>
   <url>
     <loc>https://anachroni.co/en/legal/privacy/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://anachroni.co/legal/privacy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://anachroni.co/en/legal/privacy/" />
