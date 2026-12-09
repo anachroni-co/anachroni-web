@@ -279,12 +279,12 @@ const AppContent = () => {
       />
       {/* Navigation */}
       <nav className="fixed top-0 z-50 w-full border-b bg-black/50 backdrop-blur-sm border-purple-500/20">
-        <div className="flex items-center justify-between w-full pl-0 pr-4 mx-auto max-w-7xl sm:pr-8 md:pr-12">
-          <Link to="/" className="flex items-center justify-start h-10 sm:h-12 pl-0 pr-6 2xl:pr-20 pt-2 sm:pt-6 relative z-[60]">
+        <div className="flex items-center justify-between w-full pl-0 pr-4 mx-auto max-w-7xl 2xl:max-w-[1440px] sm:pr-8 md:pr-12">
+          <Link to="/" className="flex items-center justify-start h-10 sm:h-16 pl-0 pr-6 2xl:pr-20 pt-2 sm:pt-6 relative z-[60]">
             <img 
               src="/logoAnachroni.png" 
               alt="Anachroni" 
-              className="max-w-[480px] h-40 sm:max-w-[960px] sm:h-80"
+              className="max-w-[480px] h-40 sm:max-w-[960px] sm:h-80 pointer-events-none"
               loading="eager"
             />
           </Link>
