@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Navigate, Link as RouterLink, useLocation } from 'react-router-dom';
 import { Link } from './components/LocalizedLink';
@@ -41,6 +41,14 @@ const organizationSchema = {
 
 const AppContent = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Con el menú móvil abierto: la página de detrás no se desplaza y Escape lo cierra.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey); };
+  }, [isMenuOpen]);
   const { language, alternatePath } = useLanguage();
   const t = translations[language];
   const navLinks: [string, string][] = [
@@ -88,7 +96,7 @@ const AppContent = () => {
                         {t.home.exploreModels}
                       </Link>
                       <Link
-                        to="/contact"
+                        to="/contact#formulario"
                         className="px-8 py-4 text-center text-lg transition-all border-2 border-purple-600 rounded-lg hover:bg-purple-900/30 hover:scale-105"
                       >
                         {t.home.getAccess}
@@ -296,7 +304,7 @@ const AppContent = () => {
               {language === 'es' ? 'EN' : 'ES'}
             </RouterLink>
             <Link 
-              to="/contact" 
+              to="/contact#formulario"
               className="flex items-center gap-2 px-4 2xl:px-6 py-2.5 ml-2 2xl:ml-4 transition-all rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-lg shadow-purple-500/20"
             >
               <span className="font-medium whitespace-nowrap">{t.navigation.requestDemo}</span>
@@ -334,13 +342,13 @@ const AppContent = () => {
           {/* Mobile Menu */}
           <motion.div 
             id="mobile-menu"
-            className={`fixed inset-0 w-full h-screen min-h-screen z-40 xl:hidden ${isMenuOpen ? 'flex' : 'hidden'} bg-white text-gray-900 flex items-center justify-center`}
-            style={{ backgroundColor: '#fff' }}
+            className={`fixed inset-0 w-full h-screen z-40 overflow-y-auto overscroll-contain xl:hidden ${isMenuOpen ? 'block' : 'hidden'} bg-white text-gray-900`}
+            style={{ backgroundColor: '#fff', height: '100dvh' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: isMenuOpen ? 1 : 0 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="flex flex-col items-center justify-center w-full h-screen min-h-screen space-y-10 text-2xl font-semibold">
+            <div className="flex flex-col items-center justify-center w-full min-h-full px-6 py-20 space-y-6 text-xl font-semibold sm:space-y-8 sm:text-2xl">
               {navLinks.map(([to, label]) => (
                 <Link key={to} to={to} onClick={() => setIsMenuOpen(false)} className="transition-colors hover:text-purple-600">{label}</Link>
               ))}
@@ -354,7 +362,7 @@ const AppContent = () => {
                 {language === 'es' ? 'English' : 'Español'}
               </RouterLink>
               <Link 
-                to="/contact" 
+                to="/contact#formulario"
                 onClick={() => setIsMenuOpen(false)}
                 className="flex items-center gap-2 px-8 py-3 text-white transition-all rounded-lg shadow-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 hover:scale-105 shadow-purple-500/20"
               >
@@ -454,6 +462,21 @@ const AppContent = () => {
   );
 };
 
+// Al cambiar de página (menú, botones) se vuelve arriba; si la URL trae #ancla,
+// se va a esa sección. Sin esto, React Router conservaba el scroll de la página
+// anterior y se llegaba a la nueva a mitad (p. ej. «Solicitar demo» por debajo del formulario).
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) { el.scrollIntoView(); return; }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+};
+
 // SEO de la portada: solo en "/". Antes se pintaba en todas las rutas después
 // del <SEO> de cada página y lo sobrescribía (todas se titulaban "Home").
 const HomeSEO = () => {
@@ -482,6 +505,7 @@ const App = () => {
     <HelmetProvider>
       <Router>
         <LanguageProvider>
+          <ScrollToTop />
           <AppContent />
           <SchemaMarkup type="Organization" data={organizationSchema} />
           <HomeSEO />
