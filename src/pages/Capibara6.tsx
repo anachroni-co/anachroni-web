@@ -151,7 +151,7 @@ const Capibara6 = () => {
               <a href="https://capibara6.com" target="_blank" rel="noopener noreferrer" className="px-6 py-3 text-center rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition-all">
                 {c.ctaWebsite} ↗
               </a>
-              <Link to="/contact" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
+              <Link to="/contact#formulario" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">
                 {c.cta}
               </Link>
               <a href="https://github.com/anachroni-co/capibara6-docs" target="_blank" rel="noopener noreferrer" className="px-6 py-3 text-center rounded-lg border-2 border-purple-600 hover:bg-purple-900/30 transition-all">

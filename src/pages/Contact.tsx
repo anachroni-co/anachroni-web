@@ -175,7 +175,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div>
+            <div id="formulario" className="scroll-mt-28">
               <h2 className="mb-4 text-2xl font-light">{f.title}</h2>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
