@@ -1,43 +1,57 @@
 name: Deploy a GitHub Pages
-# Único despliegue de anachroni.co: compila main y lo publica en GitHub Pages.
-# Requiere Settings → Pages → Source = "GitHub Actions" (ver DOMAIN_SETUP.md).
+# Compila main y publica dist/ en la rama gh-pages (origen de GitHub Pages).
+# Sin acciones externas (`uses:`): la política de la empresa solo permite
+# acciones de repositorios propios, así que todo son comandos de shell.
+# En los pull requests solo compila, para comprobar que el build funciona.
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-deploy:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      # Fallback SPA: las rutas de React Router (/models/1b, /contact…) cargan index.html
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+      - name: Descargar el código
+        run: |
+          git init -q src
+          cd src
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Compilar
+        working-directory: src
+        run: |
+          node -v
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Publicar en gh-pages
+        if: github.event_name != 'pull_request'
+        run: |
+          git clone -q --depth=1 --branch gh-pages \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          cd site
+          git rm -rqf .
+          cp -r ../src/dist/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Deploy: ${GITHUB_SHA::7}" -m "Built from anachroni-web main ${GITHUB_SHA}."
+          git push -q origin HEAD:gh-pages
