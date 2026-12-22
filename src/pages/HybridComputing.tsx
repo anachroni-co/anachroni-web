@@ -170,6 +170,7 @@ const HybridComputing = () => {
                   alt={c.posterAlt}
                   width={900}
                   height={1199}
+                  loading="lazy"
                   decoding="async"
                   className="h-auto w-full"
                 />
