@@ -35,6 +35,11 @@ const content = {
       ['QUBO / MIS optimisation', 'Formulating control decisions as optimisation problems that neutral-atom arrays solve natively.'],
       ['Reduced-model simulation', 'Simulating simplified plasma models on the quantum processor to feed the classical model.']
     ],
+    posterTitle: 'Project poster',
+    posterIntro: 'The Phase 1 plan at a glance: how the neutral-atom reservoir is tested on real tokamak data, the matched classical controls, the hardware budget and the decision gate. It describes planned work, not results.',
+    posterAlt: 'QMamba-R project poster: can 100 atoms forecast a fusion plasma? Pipeline from FAIR-MAST plasma signals to a 100-atom reservoir on the Ruby QPU and a 100 ms plasma-current forecast, with benchmark, controls, hardware, 18-month plan and decision gate.',
+    posterOpen: 'Open full size',
+    posterPdf: 'Download PDF',
     noteTitle: 'Current status',
     note: 'QMamba-R is in its design phase: architecture, use case and target hardware are defined, and the experiments are being prepared. We will publish results as they become available.',
     ctaTitle: 'Do you work on fusion, HPC or quantum computing?',
@@ -70,6 +75,11 @@ const content = {
       ['Optimización QUBO / MIS', 'Formular las decisiones de control como problemas de optimización que las redes de átomos neutros resuelven de forma nativa.'],
       ['Simulación de modelos reducidos', 'Simular modelos simplificados del plasma en el procesador cuántico para alimentar al modelo clásico.']
     ],
+    posterTitle: 'Póster del proyecto',
+    posterIntro: 'El plan de la Fase 1 de un vistazo: cómo se prueba el reservorio de átomos neutros con datos reales de tokamak, los controles clásicos equivalentes, el presupuesto de hardware y la puerta de decisión. Describe trabajo previsto, no resultados.',
+    posterAlt: 'Póster del proyecto QMamba-R: ¿pueden 100 átomos predecir un plasma de fusión? Flujo desde las señales de plasma de FAIR-MAST hasta un reservorio de 100 átomos en la QPU Ruby y una predicción de la corriente de plasma a 100 ms, con benchmark, controles, hardware, plan de 18 meses y puerta de decisión.',
+    posterOpen: 'Ver a tamaño completo',
+    posterPdf: 'Descargar PDF',
     noteTitle: 'Estado actual',
     note: 'QMamba-R está en fase de diseño: la arquitectura, el caso de uso y el hardware objetivo están definidos y los experimentos se están preparando. Publicaremos los resultados a medida que los tengamos.',
     ctaTitle: '¿Trabajas en fusión, HPC o computación cuántica?',
@@ -146,6 +156,30 @@ const HybridComputing = () => {
                 </li>
               ))}
             </ul>
+          </motion.section>
+
+          <motion.section {...fadeUp()} className="mt-24">
+            <h2 className="mb-4 text-3xl font-light md:text-4xl">{c.posterTitle}</h2>
+            <p className="mb-8 max-w-4xl text-lg text-gray-300">{c.posterIntro}</p>
+            <figure className={`${card} mx-auto max-w-4xl`}>
+              <a href="/images/qmamba/qmamba-r-poster.webp" target="_blank" rel="noopener" className="block overflow-hidden rounded-xl">
+                <img
+                  src="/images/qmamba/qmamba-r-poster-900.webp"
+                  srcSet="/images/qmamba/qmamba-r-poster-900.webp 900w, /images/qmamba/qmamba-r-poster.webp 1800w"
+                  sizes="(min-width: 896px) 848px, 100vw"
+                  alt={c.posterAlt}
+                  width={900}
+                  height={1199}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full"
+                />
+              </a>
+              <figcaption className="mt-4 flex flex-wrap gap-4 text-sm">
+                <a href="/images/qmamba/qmamba-r-poster.webp" target="_blank" rel="noopener" className="text-purple-300 underline hover:text-white">{c.posterOpen}</a>
+                <a href="/images/qmamba/qmamba-r-poster.pdf" download className="text-purple-300 underline hover:text-white">{c.posterPdf}</a>
+              </figcaption>
+            </figure>
           </motion.section>
 
           <motion.section {...fadeUp()} className={statusNote}>

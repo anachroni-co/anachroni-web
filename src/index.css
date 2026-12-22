@@ -130,16 +130,6 @@ img {
   display: block;
 }
 
-/* Lazy loading enhancement */
-img[loading="lazy"] {
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-}
-
-img[loading="lazy"].loaded {
-  opacity: 1;
-}
-
 /* Focus management */
 .focus-visible {
   outline: 2px solid var(--color-primary);
